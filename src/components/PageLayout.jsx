@@ -109,7 +109,7 @@ export const PageLayout = ({ breadcrumbs = [], title, intro, toc, children }) =>
                                     <tr>
                                         <Td colSpan={2}>
                                             <div className="flex items-center gap-3">
-                                                <ProfilePopover />
+                                                <ProfilePopover active />
                                                 <div className="leading-snug">
                                                     <p className="flex flex-wrap items-center gap-2">
                                                         <span className="font-medium">Aabjosh Singh</span>

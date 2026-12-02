@@ -2,6 +2,7 @@ export const projects = [
     {
         id: 0,
         title: "Hack the North: Bob",
+        year: 2026,
         description_simple: "A voice-commanded robot that finds and drives to objects on request, combining YOLO object detection, single-camera distance estimation and obstacle-aware navigation on a Raspberry Pi, with offline voice commands on an ESP32-S3.",
         description: ["Tell Bob what to find, and it goes and finds it. Built at Hack the North 2026, Bob is a voice-commanded robot my team of three created to let anyone direct a robot with plain speech, no controller needed. Spoken commands are classified into movements by an offline TensorFlow Lite model on an ESP32-S3, while a Raspberry Pi in Bob's head handles vision and navigation.",
                         "My focus was on the vision and navigation side of the system: I built the object detection pipeline using YOLO and OpenCV, matching the object named in a voice command to a detection class and picking out the target and obstacles in every frame. I also handled the robot's spatial awareness, calibrating the camera's intrinsics and using known real-world object sizes (and MediaPipe pose for people) so Bob could accurately tell distance from a single camera, prioritizing whichever obstacle was closest.",
@@ -13,6 +14,7 @@ export const projects = [
     {
         id: 0,
         title: "Hack Canada: Autonimake",
+        year: 2026,
         description_simple: "A plug-and-play AI vision platform that cuts robotics integration time from days to minutes: train a camera to recognize faces, gestures or objects in under 30 minutes and drive robotic peripherals with it.",
         description: ["In 20 minutes, we trained a rover to navigate by recognizing our faces. In another 20, we built a sign language translator from scratch. Same camera, same platform, different peripherals. Autonimake is hitting at what machine intelligence is headed towards: a plug-and-play AI vision platform for robotics, but built in under 36 hours for Hack Canada.", 
                         "The idea came from how up to 80% of robotics development time goes toward system integration rather than the actual application. The tools and the AI exist, but getting them to work together is still a hurdle, especially without a background in machine learning. Our solution is to simply open our web app (built with Google Antigravity), take videos of whatever you want to recognize, whether it’s faces, gestures, or objects, and tag them with names. Less than half an hour later our lightweight CNN built with PyTorch is ready.", 
@@ -25,6 +27,7 @@ export const projects = [
     {
         id: 0,
         title: "S26 Toyota Innovation Challenge Submission (TAQA)",
+        year: 2026,
         description_simple: "Award-winning manufacturing assistant combining a camera-equipped hard hat, Raspberry Pi, and robotic arm, using computer vision and voice-triggered image capture to automate bin tracking, defect detection, and safety monitoring on a factory floor.",
         description: ["An award-winning project from the S26 Toyota Innovation Challenge, selected by Toyota employees amongst University of Waterloo engineering students, where my team built an intelligent manufacturing assistant combining computer vision, robotics, and voice interaction to improve safety and efficiency on a factory floor, earning the Safety Award for the effort. The project leveraged a custom camera-powered hard hat, Raspberry Pi, and remote computer connected to the robotic arm.", 
                         "My focus was on the hardware and vision side of the system: I built the QR code scanner used to identify and track bins and components moving through the workflow, and developed the Raspberry Pi interface that tied the physical hardware into the rest of the platform. I also handled the camera integration, capturing images reliably so the vision system could feed real data to the rest of the pipeline, supporting both bin localization and defect detection running elsewhere in the project. I also connected the voice activation system, built by a teammate, to the camera so spoken commands could directly trigger image capture.", 
@@ -36,6 +39,7 @@ export const projects = [
     {
         id: 0,
         title: "KidsAbility: Autobat",
+        year: 2024,
         description_simple: "A microcontroller-powered T-ball batting system designed for children at KidsAbility with motor impairments, enabling accessible and independent play through the push of a button.",
         description: ["A ten-year-old who couldn't grip a bat now launches one with the push of a button. That's Autobat: a fully mobile, automated batting arm I built for KidsAbility to give kids with muscular and coordination challenges a way to play t-ball alongside their peers, without needing the fine motor control that traditional swinging requires.", 
                         "At its core is a custom power distribution board I designed and machined myself, feeding a right-angle drive I also built by hand, paired with off-the-shelf planetary gearboxes to handle torque transmission cleanly and reliably. The whole system runs through an Arduino-based control system, with LED indicators built in to warn nearby kids and staff before the arm activates, keeping the device safe to use around a group of children.", 
@@ -47,6 +51,7 @@ export const projects = [
     {
         id: 0,
         title: "KidsAbility: 3D Printed Aids",
+        year: 2024,
         description_simple: "3D-printed communication aids and playdoh-compatible braille stamps for children at KidsAbility, giving kids with speech, anxiety, or visual challenges a tactile way to express themselves and engage independently.",
         description: ["I designed and built soft-touch, flexible TPU-printed communication aids for kids facing speech and anxiety challenges, giving them a low-pressure, physical way to express feelings or needs without having to speak up in the moment. I also developed braille stamps used with playdoh, aimed at supporting kids with visual impairments through a tactile, hands-on interface rather than anything digital or screen-based.", 
                         "Every design went through CAD modeling first, then prototyping on a Formlabs Form 2 and a BambuLab X1C, working through iterations to account for print tolerances, orientation, and material choice so the final parts could hold up to daily use by kids.", 
@@ -58,6 +63,7 @@ export const projects = [
     {
         id: 0,
         title: "StrobeShield",
+        year: 2024,
         description_simple: "Award-winning hackathon glasses that use photoresistors to detect flickering light and polarize their lenses to help prevent photosensitive epileptic seizures, with real-time event logging.",
         description: ["StrobeShield won Best Hardware Hack at EurekaHACKS. It's a pair of glasses that catches fast, seizure-triggering light flashes and polarizes the lenses right when it detects one, to help protect people with photosensitive epilepsy.",
                         "I helped design the full schematic, wiring together a Raspberry Pi, a motor for the polarizing mechanism, and photoresistors to pick up changes in light hitting the lenses. I also did all the CAD work, modeling every 3D printed part that holds the electronics and mounts onto a normal pair of glasses without making them too bulky to wear.", 
@@ -68,3 +74,10 @@ export const projects = [
         projectLink: "https://devpost.com/software/strobeshield",
     },
 ];
+
+// Year followed by its count in on-screen order, e.g. 20261 = first 2026 project, 20242 = second 2024 project
+const yearCounts = {};
+for (const project of projects) {
+    yearCounts[project.year] = (yearCounts[project.year] || 0) + 1;
+    project.key = `${project.year}${yearCounts[project.year]}`;
+}

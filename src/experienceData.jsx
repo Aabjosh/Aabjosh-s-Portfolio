@@ -23,6 +23,7 @@ export const work = [
         timeframe: "Jan 2026 – Present",
         picture: "/work/ndi-logo (1).png",
         external: "https://www.ndigital.com/",
+        tagline: "Building firmware and software for surgical navigation systems used worldwide.",
         roles: [
             {
                 position: "Firmware Developer Intern",
@@ -52,6 +53,7 @@ export const work = [
         position: "Assistive Technology Developer",
         picture: "/work/butterfly-removebg-preview.png",
         external: "https://www.kidsability.ca",
+        tagline: "Assistive devices helping disabled youth play, communicate and participate independently.",
         bullets: [
             "Building wired and wireless EMG switches and automation projects with custom PCBs, gearboxes, 3D-printed parts and C-based embedded programming for neurodivergent and disabled youth",
             <>
@@ -69,6 +71,7 @@ export const work = [
         timeframe: "Jan 2026 – Dec 2026",
         picture: "/work/wato-logo.png",
         external: "https://watonomous.github.io/humanoid-docs/index.html",
+        tagline: "Firmware, perception and mechanical design for a walking humanoid robot.",
         roles: [
             {
                 position: "Firmware Core Member",
@@ -104,6 +107,7 @@ export const work = [
         position: "Team Lead, Software Developer, Robot Operator",
         picture: "/work/Untitled drawing.png",
         external: "https://2702rebels.com/",
+        tagline: "Led robot software and vision; 2024 FIRST Dean’s List Finalist.",
         bullets: [
             "Recognized in the top 0.5% of students globally as a 2024 FIRST Dean’s List Finalist for technical capability and STEM leadership",
             "Oversaw autonomous game piece detection using OpenCV and PyTorch on a Pi 4 and Jetson, achieving 90% real-time accuracy",
@@ -117,6 +121,7 @@ export const work = [
         position: "Co-Chair & Founder",
         picture: "/work/Project Astraeus Logo CLEAR-03 (1).png",
         external: "https://projectastraeus.org",
+        tagline: "Founded a nonprofit helping youth solve local problems through engineering.",
         bullets: [
             "Empowering youth to tackle local challenges across Canada through engineering, reaching 2,000+ people",
             "Leading an engineering team running workshops on computer vision and system integration applied to real problems",
@@ -130,6 +135,7 @@ export const work = [
         position: "CAD Developer",
         picture: "/work/setting-icon-purple-gear-icon-for-settings-or-tools-6XzXXtLQ_t-removebg-preview.png",
         external: "https://edge-eng.com",
+        tagline: "CAD design for injection-molded and sheet metal products in Inventor.",
         bullets: [
             "Designed mechanical systems and products for injection molding and sheet bending in Autodesk Inventor",
             "Created detailed 3D renderings and technical documents covering dimensions and construction",
@@ -142,6 +148,7 @@ export const work = [
         position: "High School Outreach Instructor",
         picture: "/work/University_of_Waterloo_seal.png",
         external: "https://uwaterloo.ca/engineering-outreach",
+        tagline: "Taught hands-on engineering and problem-solving to youth across the region.",
         bullets: [
             "Led youth across the region through hands-on engineering challenges and projects",
             "Taught elementary students engineering fundamentals and problem-solving at summer camps as a High School Leader",
@@ -151,3 +158,9 @@ export const work = [
 ]
 
 export const experienceId = (exp) => "exp-" + slugify(exp.name + " " + (exp.position || ""))
+
+// Anchor for one role on the Experience page, e.g. "exp-ndi-northern-digital-inc-firmware-developer-intern-sep-2026-present"
+export const roleId = (exp, role) => experienceId(exp) + "-" + slugify(role.position + " " + role.timeframe)
+
+// Every entry as a list of roles (single-role entries become a list of one)
+export const rolesOf = (exp) => exp.roles ?? [{ position: exp.position, timeframe: exp.timeframe, bullets: exp.bullets }]

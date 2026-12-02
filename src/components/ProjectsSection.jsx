@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { projects } from "@/projectsData";
 import { Section, SuccessPanel, Table, Td } from "./Section.jsx";
+import { IssueTitle, Labels } from "./ProjectBits.jsx";
 
 export const ProjectsSection = () => {
     return (
@@ -24,12 +25,14 @@ export const ProjectsSection = () => {
                             </Link>
                         </Td>
                         <Td>
-                            <Link to={`/projects#project-${i}`} className="font-medium transition-colors hover:text-accent">
-                                {project.title}
-                            </Link>
+                            <p className="leading-snug">
+                                <IssueTitle project={project} href={`/projects#project-${i}`} />
+                            </p>
                             <p className="mt-1 text-sm text-muted">{project.description_simple}</p>
                         </Td>
-                        <Td className="min-w-36 text-sm text-muted">{project.tags.join(", ")}</Td>
+                        <Td className="min-w-36">
+                            <Labels tags={project.tags} />
+                        </Td>
                     </tr>
                 ))}
             </Table>

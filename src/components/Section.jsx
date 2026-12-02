@@ -37,11 +37,18 @@ export const Lozenge = ({ children }) => (
 );
 
 // Confluence-style table. Pass `headers` for a header row, rows as children.
+// On phones each row stacks into a card (cells one under another) instead of squeezing columns.
+const mobileStack = [
+    "max-sm:block max-sm:[&_tbody]:block max-sm:[&_tr]:block max-sm:[&_td]:block max-sm:[&_th]:block",
+    "max-sm:[&_td]:w-auto max-sm:[&_th]:w-auto max-sm:[&_td]:min-w-0",
+    "max-sm:[&_td]:py-1 max-sm:[&_tr]:py-2.5",
+].join(" ");
+
 export const Table = ({ headers, children }) => (
     <div className="overflow-x-auto rounded-md border bg-background">
-        <table className="w-full text-left text-[15px]">
+        <table className={`w-full text-left text-[15px] ${mobileStack}`}>
             {headers && (
-                <thead className="bg-subtle text-sm">
+                <thead className="bg-subtle text-sm max-sm:hidden">
                     <tr>
                         {headers.map((h) => (
                             <th key={h} className="whitespace-nowrap border-b px-4 py-2 font-medium">{h}</th>
@@ -49,7 +56,8 @@ export const Table = ({ headers, children }) => (
                     </tr>
                 </thead>
             )}
-            <tbody className="[&>tr:not(:last-child)>*]:border-b">{children}</tbody>
+            {/* Row dividers: on cells for the desktop table, on whole rows for the stacked mobile cards */}
+            <tbody className="sm:[&>tr:not(:last-child)>*]:border-b max-sm:[&>tr:not(:last-child)]:border-b">{children}</tbody>
         </table>
     </div>
 );

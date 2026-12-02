@@ -1,6 +1,7 @@
 import { BookMarked, ChevronDown, FileText } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { projects } from "@/projectsData";
+import { experienceId, work } from "@/experienceData";
 import { SPACE_NAME } from "@/siteConfig";
 
 const tree = [
@@ -9,7 +10,6 @@ const tree = [
         href: "/",
         children: [
             { name: "About", href: "/#about" },
-            { name: "Experience", href: "/#experience" },
             { name: "Education", href: "/#education" },
             { name: "Contact", href: "/#contact" },
         ],
@@ -18,6 +18,11 @@ const tree = [
         name: "Projects",
         href: "/projects",
         children: projects.map((p, i) => ({ name: p.title, href: `/projects#project-${i}` })),
+    },
+    {
+        name: "Experience",
+        href: "/experience",
+        children: work.map((exp) => ({ name: exp.name, href: `/experience#${experienceId(exp)}` })),
     },
 ];
 

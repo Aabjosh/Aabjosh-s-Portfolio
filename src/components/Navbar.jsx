@@ -1,7 +1,9 @@
-import { BookOpen, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { AnimatedBook } from "./AnimatedBook.jsx";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import links from "@/links.json";
+import { useNavFlip } from "@/lib/useNavFlip";
 import { ThemeToggle } from "./ThemeToggle.jsx";
 
 const navItems = [
@@ -16,6 +18,7 @@ const linkClass = "text-muted transition-colors hover:text-foreground";
 
 export const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const flip = useNavFlip(); // each page or section change turns the book's page (and sweeps colour through the heading)
 
     return (
         <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
@@ -23,7 +26,7 @@ export const Navbar = () => {
                 {/* Desktop: left edge lines up with the sidebar content below (sidebar column is centred in
                     the left region, then padded 1rem + 0.5rem), so the brand sits directly above it */}
                 <Link to="/" className="flex shrink-0 items-center gap-2 font-medium tracking-tight lg:w-(--sidebar-w) lg:pl-[calc(var(--side-gutter)/2+1.5rem)]">
-                    <BookOpen strokeWidth={1.5} className="h-5 w-5 text-foreground opacity-60" />
+                    <AnimatedBook flip={flip} className="h-5 w-5" />
                     Aabjosh-ipedia
                 </Link>
 

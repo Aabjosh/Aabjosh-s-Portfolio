@@ -54,8 +54,8 @@ export const Table = ({ headers, children }) => (
     </div>
 );
 
-export const Td = ({ className = "", children }) => (
-    <td className={`px-4 py-3 align-top ${className}`}>{children}</td>
+export const Td = ({ className = "", children, ...props }) => (
+    <td className={`px-4 py-3 align-top ${className}`} {...props}>{children}</td>
 );
 
 // Row-header cell (label column in key/value tables)

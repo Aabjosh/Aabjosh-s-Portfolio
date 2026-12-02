@@ -5,7 +5,7 @@ export const education = [
     {
         name: "University of Waterloo",
         timeframe: "2025 – Present",
-        subject: "Honours Mechatronics Engineering, Co-op — Candidate for BASc",
+        subject: "Honours Mechatronics Engineering (Co-op), Candidate for BASc",
         stats: ["Excellent Standing", "President’s Scholarship of Distinction", "Kothari Family FIRST Alumni Entrance Scholarship"],
     },
     {
@@ -20,28 +20,30 @@ export const education = [
 export const work = [
     {
         name: "NDI (Northern Digital Inc.)",
-        timeframe: "Sep 2026 – Present",
-        position: "Firmware Developer Intern",
+        timeframe: "Jan 2026 – Present",
         picture: "/work/ndi-logo (1).png",
         external: "https://www.ndigital.com/",
-        bullets: [
-            "Debugged GStreamer camera pipelines and fixed synchronization issues by analyzing Precision Time Protocol (PTP), Linux kernel clocks and the media pipeline architecture",
-            "Integrated buzzers and LEDs into the driver-level firmware stack through application-level IOCTLs, so they show customers the state of surgical navigation systems",
-            "Developed boot time and power cycle tests in pytest for a regression suite validating firmware changes across optical and electromagnetic navigation systems",
-            "Configured a network switch and updated application-level firmware and the native software suite to support upcoming products in testing and validation",
-            "Documented the firmware development tools used to build upcoming systems, and reported on device startup behaviour and feature availability across configurations",
-        ],
-    },
-    {
-        name: "NDI (Northern Digital Inc.)",
-        timeframe: "Jan 2026 – Apr 2026",
-        position: "Software Developer Intern",
-        picture: "/work/ndi-logo (1).png",
-        external: "https://www.ndigital.com/",
-        bullets: [
-            "Built and maintained Java Swing GUI tools for calibrating optical surgical navigation systems used in orthopedics, neurosurgery and biomechanics by OEMs, hospitals and research institutions worldwide",
-            "Used OpenCV to build R&D tools analyzing colour camera performance in target detection, tuning ring-detection and image processing parameters across lighting conditions",
-            "Added 3D rendering features to customer applications, fixed bugs in the team's software, and documented findings for other developers",
+        roles: [
+            {
+                position: "Firmware Developer Intern",
+                timeframe: "Sep 2026 – Present",
+                bullets: [
+                    "Debugged GStreamer camera pipelines and fixed synchronization issues by analyzing Precision Time Protocol (PTP), Linux kernel clocks and the media pipeline architecture",
+                    "Integrated buzzers and LEDs into the driver-level firmware stack through application-level IOCTLs, so they show customers the state of surgical navigation systems",
+                    "Developed boot time and power cycle tests in pytest for a regression suite validating firmware changes across optical and electromagnetic navigation systems",
+                    "Configured a network switch and updated application-level firmware and the native software suite to support upcoming products in testing and validation",
+                    "Documented the firmware development tools used to build upcoming systems, and reported on device startup behaviour and feature availability across configurations",
+                ],
+            },
+            {
+                position: "Software Developer Intern",
+                timeframe: "Jan 2026 – Apr 2026",
+                bullets: [
+                    "Built and maintained Java Swing GUI tools for calibrating optical surgical navigation systems used in orthopedics, neurosurgery and biomechanics by OEMs, hospitals and research institutions worldwide",
+                    "Used OpenCV to build R&D tools analyzing colour camera performance in target detection, tuning ring-detection and image processing parameters across lighting conditions",
+                    "Added 3D rendering features to customer applications, fixed bugs in the team's software, and documented findings for other developers",
+                ],
+            },
         ],
     },
     {
@@ -63,7 +65,7 @@ export const work = [
         ],
     },
     {
-        name: "WATonomous — Humanoid Team",
+        name: "WATonomous Humanoid Team",
         timeframe: "Jan 2026 – Dec 2026",
         picture: "/work/wato-logo.png",
         external: "https://watonomous.github.io/humanoid-docs/index.html",

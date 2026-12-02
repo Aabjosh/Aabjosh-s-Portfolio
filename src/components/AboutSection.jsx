@@ -2,16 +2,23 @@ import { ExternalLink, Section, Table, Td, Th } from "./Section.jsx"
 
 export const AboutSection = () => {
     return (
-        <Section id="about" title="About">
-            <div className="space-y-4">
-                <p>
-                    Since 2021, I’ve been involved with autonomous robotics and accessible
-                    medical tech, leading teams in design and prototyping.
-                </p>
-                <p>
-                    Currently, you'll find me working in the MedTech industry building systems
-                    for surgical navigation, or working on humanoid robotics during my downtime.
-                </p>
+        <Section id="about" title="About Me">
+            <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+                <img
+                    src="/1764649157771.jpg"
+                    alt="Aabjosh Singh"
+                    className="h-28 w-28 shrink-0 rounded-md border object-cover"
+                />
+                <div className="space-y-4">
+                    <p>
+                        Since 2021, I’ve been involved with autonomous robotics and accessible
+                        medical tech, leading teams in design and prototyping.
+                    </p>
+                    <p>
+                        Currently, you'll find me working in the MedTech industry building systems
+                        for surgical navigation, or working on humanoid robotics during my downtime.
+                    </p>
+                </div>
             </div>
 
             <div className="mt-8">

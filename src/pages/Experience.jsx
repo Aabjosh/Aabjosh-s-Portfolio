@@ -15,10 +15,10 @@ const OrganizationSection = ({ exp }) => (
             <img
                 src={exp.picture}
                 alt=""
-                className="h-10 w-10 shrink-0 rounded-full border bg-white object-contain p-1"
+                className="h-12 w-12 shrink-0 rounded-full border bg-white object-contain p-1"
             />
             <div>
-                <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xl font-semibold tracking-tight">
+                <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl font-semibold tracking-tight">
                     <ExternalLink href={exp.external} className="transition-colors hover:text-accent">
                         {exp.name}
                     </ExternalLink>

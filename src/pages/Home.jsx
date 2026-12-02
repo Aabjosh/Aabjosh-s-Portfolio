@@ -8,7 +8,7 @@ import { experienceId, work } from "@/experienceData";
 import { projects } from "@/projectsData";
 
 const toc = [
-    { name: "About", href: "/#about" },
+    { name: "About Me", href: "/#about" },
     {
         name: "Projects",
         href: "/#projects",

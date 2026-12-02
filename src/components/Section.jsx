@@ -2,7 +2,7 @@ import { CircleCheck, Info } from "lucide-react";
 
 export const Section = ({ id, title, children }) => (
     <section id={id} className="scroll-mt-20 pt-12">
-        <h2 className="mb-5 text-xl font-semibold tracking-tight">{title}</h2>
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight">{title}</h2>
         {children}
     </section>
 );
@@ -30,11 +30,24 @@ export const SuccessPanel = ({ children }) => (
 );
 
 // Confluence-style status lozenge
-export const Lozenge = ({ children }) => (
-    <span className="inline-block rounded-[3px] bg-highlight px-1.5 text-[11px] font-semibold uppercase leading-5 tracking-wide text-highlight-foreground">
-        {children}
-    </span>
-);
+// tone: "highlight" (yellow, e.g. Current), "inverse" (dark-on-light flipped, e.g. Author),
+// "danger" (red), "accent" (purple) or "neutral" (grey)
+const LOZENGE_TONES = {
+    highlight: "bg-highlight text-highlight-foreground",
+    inverse: "bg-muted text-background",
+    danger: "bg-danger text-danger-foreground",
+    accent: "bg-info text-accent",
+    neutral: "border bg-subtle text-muted",
+};
+
+export const Lozenge = ({ children, tone = "highlight" }) => {
+    const colours = LOZENGE_TONES[tone];
+    return (
+        <span className={`inline-block rounded-[3px] px-1.5 text-[11px] font-semibold uppercase leading-5 tracking-wide ${colours}`}>
+            {children}
+        </span>
+    );
+};
 
 // Confluence-style table. Pass `headers` for a header row, rows as children.
 // On phones each row stacks into a card (cells one under another) instead of squeezing columns.

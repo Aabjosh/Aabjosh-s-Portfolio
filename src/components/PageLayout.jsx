@@ -7,6 +7,8 @@ import { Sidebar } from "./Sidebar.jsx";
 import { Footer } from "./Footer.jsx";
 import { CircuitBackground } from "./CircuitBackground.jsx";
 import { SPACE_NAME } from "@/siteConfig";
+import { ProfilePopover } from "./ProfilePopover.jsx";
+import { Lozenge, Table, Td, Th } from "./Section.jsx";
 
 // Stamped by Vite at build time (see vite.config.js), so it updates on every deploy.
 const revisionDate = new Date(__BUILD_DATE__).toLocaleDateString("en-CA", {
@@ -83,13 +85,6 @@ export const PageLayout = ({ breadcrumbs = [], title, intro, toc, children }) =>
     return (
         <div className="min-h-screen overflow-x-clip">
             <CircuitBackground />
-            {/* Faint northern-lights glow along the bottom of the screen */}
-            <div aria-hidden="true" className="aurora pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-[217px] overflow-hidden lg:left-(--sidebar-w)">
-                <span className="aurora-band aurora-purple" />
-                <span className="aurora-band aurora-blue" />
-                <span className="aurora-band aurora-green" />
-                <span className="aurora-band aurora-yellow" />
-            </div>
             <Navbar />
             <div className="flex lg:pr-(--side-gutter)">
                 <Sidebar />
@@ -106,14 +101,31 @@ export const PageLayout = ({ breadcrumbs = [], title, intro, toc, children }) =>
                                     </span>
                                 ))}
                             </nav>
-                            <h1 className="mt-2 text-4xl font-semibold tracking-tight">{title}</h1>
+                            <h1 className="mt-2 text-5xl font-semibold tracking-tight">{title}</h1>
 
-                            <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 rounded-md border bg-background px-4 py-2.5 text-sm">
-                                <dt className="text-muted">Author:</dt>
-                                <dd className="font-medium">Aabjosh Singh</dd>
-                                <dt className="text-muted">Revision Date:</dt>
-                                <dd>{revisionDate}</dd>
-                            </dl>
+                            {/* Page details, in the same table style as the rest of the site */}
+                            <div className="mt-4 text-sm">
+                                <Table>
+                                    <tr>
+                                        <Td colSpan={2}>
+                                            <div className="flex items-center gap-3">
+                                                <ProfilePopover />
+                                                <div className="leading-snug">
+                                                    <p className="flex flex-wrap items-center gap-2">
+                                                        <span className="font-medium">Aabjosh Singh</span>
+                                                        <Lozenge tone="inverse">Author</Lozenge>
+                                                    </p>
+                                                    <p className="text-muted">Firmware @ NDI · Mechatronics Engineering @ UWaterloo</p>
+                                                </div>
+                                            </div>
+                                        </Td>
+                                    </tr>
+                                    <tr>
+                                        <Th className="w-36 py-2!">Revision Date</Th>
+                                        <Td className="py-2!">{revisionDate}</Td>
+                                    </tr>
+                                </Table>
+                            </div>
 
                             {intro}
 

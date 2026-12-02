@@ -4,7 +4,7 @@ import { CircleDot } from "lucide-react";
 // GitHub-issue style title: open-issue icon sitting inline with the text, title, then #number.
 // `size` is "sm" for the home table and "lg" for the project page headings.
 export const IssueTitle = ({ project, href, size = "sm" }) => {
-    const icon = size === "lg" ? "h-5 w-5" : "h-4 w-4";
+    const icon = size === "lg" ? "h-6 w-6" : "h-4 w-4";
     const title = href ? (
         <Link to={href} className="font-semibold hover:text-accent hover:underline">{project.title}</Link>
     ) : (

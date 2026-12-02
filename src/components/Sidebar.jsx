@@ -1,15 +1,15 @@
-import { BookMarked, ChevronDown, FileText } from "lucide-react";
+import { ChevronDown, FileText } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { projects } from "@/projectsData";
 import { experienceId, work } from "@/experienceData";
-import { SPACE_NAME } from "@/siteConfig";
+import { SpaceProfile } from "./SpaceProfile.jsx";
 
 const tree = [
     {
         name: "Home",
         href: "/",
         children: [
-            { name: "About", href: "/#about" },
+            { name: "About Me", href: "/#about" },
             { name: "Education", href: "/#education" },
             { name: "Contact", href: "/#contact" },
         ],
@@ -31,13 +31,8 @@ export const Sidebar = () => {
 
     return (
         <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-(--sidebar-w) shrink-0 overflow-y-auto border-r py-8 lg:block">
-            <div className="mx-auto w-52 px-3">
-            <div className="mb-6 flex items-center gap-3 px-2">
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-info">
-                    <BookMarked className="h-4 w-4 text-accent" />
-                </div>
-                <p className="text-sm font-medium">{SPACE_NAME}</p>
-            </div>
+            <div className="mx-auto w-72 px-4">
+            <SpaceProfile className="mb-6 px-2" />
 
             <p className="mb-2 px-2 text-xs font-medium uppercase tracking-wide text-muted">Pages</p>
             <ul className="space-y-0.5 text-sm">

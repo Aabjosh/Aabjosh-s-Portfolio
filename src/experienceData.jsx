@@ -135,7 +135,7 @@ export const work = [
         position: "CAD Developer",
         picture: "/work/setting-icon-purple-gear-icon-for-settings-or-tools-6XzXXtLQ_t-removebg-preview.png",
         external: "https://edge-eng.com",
-        tagline: "CAD design for injection-molded and sheet metal products in Inventor.",
+        tagline: "Designing injection-molded and sheet metal products in Autodesk Inventor.",
         bullets: [
             "Designed mechanical systems and products for injection molding and sheet bending in Autodesk Inventor",
             "Created detailed 3D renderings and technical documents covering dimensions and construction",

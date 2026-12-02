@@ -16,13 +16,15 @@
   --color-success-foreground: var(--success-foreground);
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
+  --color-danger: var(--danger);
+  --color-danger-foreground: var(--danger-foreground);
 }
 
 @layer base {
   :root {
     /* Left region: from the screen edge to where the main content starts */
     --side-gutter: max(0px, (100vw - 90rem) / 2);
-    --sidebar-w: calc(var(--side-gutter) + 13rem);
+    --sidebar-w: calc(var(--side-gutter) + 18rem);
 
     --background: #ffffff;
     --foreground: #172b4d;
@@ -35,6 +37,8 @@
     --success-foreground: #216e4e;
     --highlight: #fff4c2;
     --highlight-foreground: #7a5c00;
+    --danger: #fdecea;
+    --danger-foreground: #b42318;
   }
 
   .dark {
@@ -49,6 +53,8 @@
     --success-foreground: #7ee2b8;
     --highlight: #3d3108;
     --highlight-foreground: #f5d76e;
+    --danger: #3d1d1b;
+    --danger-foreground: #f97066;
   }
 
   * {
@@ -70,110 +76,76 @@
   }
 }
 
-/* Northern lights: four faint colour bands, each drifting, stretching and
-   fading on its own rhythm (different durations so the motion never repeats in sync) */
-.aurora {
-  filter: blur(40px);
-  mask-image: linear-gradient(to top, black 30%, transparent);
-}
-
-.dark .aurora {
-  opacity: 0.85;
-}
-
-.aurora-band {
-  position: absolute;
-  bottom: -20%;
-  width: 55%;
-  height: 90%;
-  border-radius: 50%;
-  mix-blend-mode: normal;
-  will-change: transform, opacity;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-.aurora-purple {
-  left: -10%;
-  background: radial-gradient(closest-side, rgb(124 58 237 / 0.22), transparent);
-  animation-name: aurora-a;
-  animation-duration: 13s;
-}
-
-.aurora-blue {
-  left: 18%;
-  background: radial-gradient(closest-side, rgb(59 130 246 / 0.2), transparent);
-  animation-name: aurora-b;
-  animation-duration: 17s;
-  animation-delay: -4s;
-}
-
-.aurora-green {
-  left: 42%;
-  background: radial-gradient(closest-side, rgb(34 197 94 / 0.18), transparent);
-  animation-name: aurora-a;
-  animation-duration: 19s;
-  animation-delay: -9s;
-}
-
-.aurora-yellow {
-  left: 65%;
-  background: radial-gradient(closest-side, rgb(234 179 8 / 0.16), transparent);
-  animation-name: aurora-b;
-  animation-duration: 23s;
-  animation-delay: -2s;
-}
-
-/* Sway sideways, stretch tall like a curtain, tilt, and shimmer */
-@keyframes aurora-a {
-  0%   { transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg) rotate(0deg); opacity: 0.7; }
-  25%  { transform: translate3d(12%, -8%, 0) scale(1.15, 1.35) skewX(-12deg) rotate(-4deg); opacity: 1; }
-  50%  { transform: translate3d(-6%, -14%, 0) scale(0.9, 1.6) skewX(8deg) rotate(3deg); opacity: 0.55; }
-  75%  { transform: translate3d(8%, -4%, 0) scale(1.25, 1.1) skewX(-6deg) rotate(-2deg); opacity: 0.9; }
-  100% { transform: translate3d(-10%, -10%, 0) scale(1.05, 1.45) skewX(14deg) rotate(5deg); opacity: 0.65; }
-}
-
-@keyframes aurora-b {
-  0%   { transform: translate3d(0, -6%, 0) scale(1.1, 1.3) skewX(10deg) rotate(3deg); opacity: 0.6; }
-  30%  { transform: translate3d(-14%, -12%, 0) scale(0.95, 1.65) skewX(-8deg) rotate(-5deg); opacity: 1; }
-  60%  { transform: translate3d(6%, 0, 0) scale(1.3, 1) skewX(4deg) rotate(2deg); opacity: 0.75; }
-  100% { transform: translate3d(12%, -16%, 0) scale(1, 1.5) skewX(-14deg) rotate(-3deg); opacity: 0.9; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .aurora-band { animation: none; }
-}
-
 /* Faint flowing circuit board behind the main content */
+
+/* Hide the circuit behind the content column so it only shows in the margins.
+   The column is centred in the main area (which ends --side-gutter before the screen edge)
+   and is 48rem wide: fully hidden within 24rem of its centre, fading in over the next 6rem. */
+.circuit-mask {
+  --center: calc((100% - var(--side-gutter)) / 2);
+  --fade: linear-gradient(
+    to right,
+    #000 0,
+    #000 calc(var(--center) - 30rem),
+    transparent calc(var(--center) - 24rem),
+    transparent calc(var(--center) + 24rem),
+    #000 calc(var(--center) + 30rem),
+    #000 100%
+  );
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
+}
+
 .circuit-traces {
   color: var(--foreground);
-  opacity: 0.06;
+  opacity: 0.09;
 }
 
 .dark .circuit-traces {
-  opacity: 0.08;
+  opacity: 0.11;
 }
 
-.circuit-pulses {
-  stroke: var(--foreground);
-  opacity: 0.25;
+/* One reveal cycle: grow in (0-60%), hold, fade out (85-95%), stay hidden until it repeats.
+   Branches share the same timeline: their dash pattern is sized so they only start growing
+   once the main trace's tip has passed their junction. */
+.circuit-trace {
+  animation: circuit-fade var(--dur) linear var(--delay) infinite;
 }
 
-.circuit-pulse {
-  stroke-dasharray: 5 95;
-  animation-name: circuit-flow;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+.circuit-trace-line {
+  stroke-dasharray: 100;
+  animation: circuit-draw var(--dur) ease-out var(--delay) infinite;
 }
 
-@keyframes circuit-flow {
-  from { stroke-dashoffset: 100; }
-  to   { stroke-dashoffset: 0; }
+.circuit-trace-end {
+  animation: circuit-pad var(--dur) linear var(--delay) infinite;
 }
 
+@keyframes circuit-draw {
+  0%        { stroke-dashoffset: 100; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes circuit-pad {
+  0%, 58%   { opacity: 0; }
+  62%, 100% { opacity: 1; }
+}
+
+@keyframes circuit-fade {
+  0%, 85%   { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+
+/* No motion: show the finished board, still */
 @media (prefers-reduced-motion: reduce) {
-  .circuit-pulses { display: none; }
+  .circuit-trace,
+  .circuit-trace-line,
+  .circuit-trace-end {
+    animation: none;
+  }
+  .circuit-trace-line {
+    stroke-dashoffset: 0;
+  }
 }
 
 @utility link {

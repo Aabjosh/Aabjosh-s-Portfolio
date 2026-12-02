@@ -26,6 +26,7 @@ export const Navbar = () => {
                 </Link>
 
                 <nav className="flex items-center gap-5 text-sm">
+                    {/* Portrait tablets: no sidebar, so show the page links here */}
                     <div className="hidden items-center gap-5 md:flex lg:hidden">
                         {navItems.map((item) => (
                             <Link key={item.name} to={item.href} className={linkClass}>{item.name}</Link>

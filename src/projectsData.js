@@ -75,9 +75,9 @@ export const projects = [
     },
 ];
 
-// Year followed by its count in on-screen order, e.g. 20261 = first 2026 project, 20242 = second 2024 project
+// Two-digit year followed by its count in on-screen order, e.g. 261 = first 2026 project, 242 = second 2024 project
 const yearCounts = {};
 for (const project of projects) {
     yearCounts[project.year] = (yearCounts[project.year] || 0) + 1;
-    project.key = `${project.year}${yearCounts[project.year]}`;
+    project.key = `${String(project.year).slice(-2)}${yearCounts[project.year]}`;
 }

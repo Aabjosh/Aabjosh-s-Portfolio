@@ -34,7 +34,7 @@ const ExperiencePreview = () => (
                                         className="h-8 w-8 shrink-0 rounded-full border bg-white object-contain p-1"
                                     />
                                     <div>
-                                        <ExternalLink href={exp.external} className="font-medium leading-snug transition-colors hover:text-accent">
+                                        <ExternalLink href={exp.external} className="font-semibold leading-snug transition-colors hover:text-accent">
                                             {exp.name}
                                         </ExternalLink>
                                         {exp.timeframe.includes("Present") && (
@@ -46,7 +46,7 @@ const ExperiencePreview = () => (
                             </Td>
                         )}
                         <Td className={`${divider} ${mobileIndent}`}>
-                            <Link to={`/experience#${roleId(exp, role)}`} className="link">{role.position}</Link>
+                            <Link to={`/experience#${roleId(exp, role)}`} className="underline-offset-4 transition-colors hover:text-accent hover:underline">{role.position}</Link>
                         </Td>
                         <Td className={`whitespace-nowrap text-sm text-muted tabular-nums ${divider} ${mobileIndent}`}>{role.timeframe}</Td>
                     </tr>

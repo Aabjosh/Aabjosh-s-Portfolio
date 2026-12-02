@@ -7,7 +7,7 @@ export const Projects = () => {
     return (
         <PageLayout
             title="Projects"
-            toc={projects.map((p, i) => ({ name: `${p.title} #${p.key}`, href: `/projects#project-${i}` }))}
+            toc={projects.map((p, i) => ({ name: p.title, href: `/projects#project-${i}` }))}
         >
             <div className="mt-6">
                 <InfoPanel>A closer look at some systems and software I've built.</InfoPanel>
@@ -15,7 +15,7 @@ export const Projects = () => {
 
             {projects.map((project, i) => (
                 <article key={project.title} id={`project-${i}`} className="flow-root scroll-mt-20 pt-12">
-                    <h2 className="text-xl tracking-tight">
+                    <h2 className="text-2xl tracking-tight">
                         <IssueTitle project={project} size="lg" />
                     </h2>
                     <div className="mt-2 mb-6">

@@ -20,7 +20,9 @@ export const Navbar = () => {
     return (
         <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
             <div className="flex h-14 items-center justify-between px-6 lg:pl-0 lg:pr-[calc(var(--side-gutter)+1.5rem)]">
-                <Link to="/" className="flex items-center gap-2 font-medium tracking-tight lg:w-(--sidebar-w) lg:justify-center">
+                {/* Desktop: left edge lines up with the sidebar content below (sidebar column is centred in
+                    the left region, then padded 1rem + 0.5rem), so the brand sits directly above it */}
+                <Link to="/" className="flex shrink-0 items-center gap-2 font-medium tracking-tight lg:w-(--sidebar-w) lg:pl-[calc(var(--side-gutter)/2+1.5rem)]">
                     <BookOpen strokeWidth={1.5} className="h-5 w-5 text-foreground opacity-60" />
                     Aabjosh-ipedia
                 </Link>

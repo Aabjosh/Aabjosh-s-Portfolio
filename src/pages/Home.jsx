@@ -18,7 +18,7 @@ const toc = [
         name: "Experience",
         href: "/#experience",
         children: work.map((exp) => ({
-            name: exp.position ? `${exp.position}, ${exp.name.replace(/ \(.*\)/, "")}` : exp.name,
+            name: exp.name,
             href: `/#${experienceId(exp)}`,
         })),
     },

@@ -53,7 +53,7 @@ export const work = [
         position: "Assistive Technology Developer",
         picture: "/work/butterfly-removebg-preview.png",
         external: "https://www.kidsability.ca",
-        tagline: "Assistive devices helping disabled youth play, communicate and participate independently.",
+        tagline: "Creating assistive devices that help disabled youth play, communicate and participate independently.",
         bullets: [
             "Building wired and wireless EMG switches and automation projects with custom PCBs, gearboxes, 3D-printed parts and C-based embedded programming for neurodivergent and disabled youth",
             <>
@@ -71,7 +71,7 @@ export const work = [
         timeframe: "Jan 2026 – Dec 2026",
         picture: "/work/wato-logo.png",
         external: "https://watonomous.github.io/humanoid-docs/index.html",
-        tagline: "Firmware, perception and mechanical design for a walking humanoid robot.",
+        tagline: "Developed firmware, perception and mechanical design for a walking humanoid robot.",
         roles: [
             {
                 position: "Firmware Core Member",
@@ -107,7 +107,7 @@ export const work = [
         position: "Team Lead, Software Developer, Robot Operator",
         picture: "/work/Untitled drawing.png",
         external: "https://2702rebels.com/",
-        tagline: "Led robot software and vision; 2024 FIRST Dean’s List Finalist.",
+        tagline: "Led robot software and vision; named a 2024 FIRST Dean’s List Finalist.",
         bullets: [
             "Recognized in the top 0.5% of students globally as a 2024 FIRST Dean’s List Finalist for technical capability and STEM leadership",
             "Oversaw autonomous game piece detection using OpenCV and PyTorch on a Pi 4 and Jetson, achieving 90% real-time accuracy",
@@ -121,11 +121,11 @@ export const work = [
         position: "Co-Chair & Founder",
         picture: "/work/Project Astraeus Logo CLEAR-03 (1).png",
         external: "https://projectastraeus.org",
-        tagline: "Founded a nonprofit helping youth solve local problems through engineering.",
+        tagline: "Founded a nonprofit that helped youth solve local problems through engineering.",
         bullets: [
-            "Empowering youth to tackle local challenges across Canada through engineering, reaching 2,000+ people",
-            "Leading an engineering team running workshops on computer vision and system integration applied to real problems",
-            "Accelerated by GreenHouse, the University of Waterloo's social innovation incubator",
+            "Empowered youth to tackle local challenges across Canada through engineering, reaching 2,000+ people",
+            "Led an engineering team running workshops on computer vision and system integration applied to real problems",
+            "Was accelerated by GreenHouse, the University of Waterloo's social innovation incubator",
             "Raised $8,655 in seed funding after pitching at the Smart Waterloo Region Youth Impact Project competition",
         ],
     },
@@ -135,7 +135,7 @@ export const work = [
         position: "CAD Developer",
         picture: "/work/setting-icon-purple-gear-icon-for-settings-or-tools-6XzXXtLQ_t-removebg-preview.png",
         external: "https://edge-eng.com",
-        tagline: "Designing injection-molded and sheet metal products in Autodesk Inventor.",
+        tagline: "Designed injection-molded and sheet metal products in Autodesk Inventor.",
         bullets: [
             "Designed mechanical systems and products for injection molding and sheet bending in Autodesk Inventor",
             "Created detailed 3D renderings and technical documents covering dimensions and construction",

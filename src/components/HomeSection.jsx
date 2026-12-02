@@ -11,11 +11,14 @@ export const HomeSection = () => {
                     alt="Aabjosh Singh"
                     className="h-20 w-20 shrink-0 rounded-full border object-cover sm:h-24 sm:w-24"
                 />
-                <p className="text-lg leading-snug">
-                    Firmware @ <ExternalLink href="https://www.ndigital.com/">NDI</ExternalLink>
-                    <span className="text-muted"> · </span>
-                    Mechatronics Engineering @ UWaterloo
-                </p>
+                <div>
+                    <p className="text-2xl font-semibold tracking-tight">Aabjosh Singh</p>
+                    <p className="mt-0.5 text-lg leading-snug">
+                        Firmware @ <ExternalLink href="https://www.ndigital.com/">NDI</ExternalLink>
+                        <span className="text-muted"> · </span>
+                        Mechatronics Engineering @ UWaterloo
+                    </p>
+                </div>
             </div>
 
             <InfoPanel>

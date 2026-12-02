@@ -1,0 +1,64 @@
+import { CircleCheck, Info } from "lucide-react";
+
+export const Section = ({ id, title, children }) => (
+    <section id={id} className="scroll-mt-20 pt-12">
+        <h2 className="mb-5 text-xl font-semibold tracking-tight">{title}</h2>
+        {children}
+    </section>
+);
+
+export const ExternalLink = ({ href, children, className = "link" }) => (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {children}
+    </a>
+);
+
+// Confluence-style info panel
+export const InfoPanel = ({ children }) => (
+    <div className="flex gap-3 rounded-md bg-info px-4 py-3 text-[15px]">
+        <Info className="mt-1 h-4 w-4 shrink-0 text-accent" />
+        <div>{children}</div>
+    </div>
+);
+
+// Confluence-style success panel
+export const SuccessPanel = ({ children }) => (
+    <div className="flex gap-3 rounded-md bg-success px-4 py-3 text-[15px]">
+        <CircleCheck className="mt-1 h-4 w-4 shrink-0 text-success-foreground" />
+        <div>{children}</div>
+    </div>
+);
+
+// Confluence-style status lozenge
+export const Lozenge = ({ children }) => (
+    <span className="inline-block rounded-[3px] bg-highlight px-1.5 text-[11px] font-semibold uppercase leading-5 tracking-wide text-highlight-foreground">
+        {children}
+    </span>
+);
+
+// Confluence-style table. Pass `headers` for a header row, rows as children.
+export const Table = ({ headers, children }) => (
+    <div className="overflow-x-auto rounded-md border bg-background">
+        <table className="w-full text-left text-[15px]">
+            {headers && (
+                <thead className="bg-subtle text-sm">
+                    <tr>
+                        {headers.map((h) => (
+                            <th key={h} className="whitespace-nowrap border-b px-4 py-2 font-medium">{h}</th>
+                        ))}
+                    </tr>
+                </thead>
+            )}
+            <tbody className="[&>tr:not(:last-child)>*]:border-b">{children}</tbody>
+        </table>
+    </div>
+);
+
+export const Td = ({ className = "", children }) => (
+    <td className={`px-4 py-3 align-top ${className}`}>{children}</td>
+);
+
+// Row-header cell (label column in key/value tables)
+export const Th = ({ className = "", children }) => (
+    <th scope="row" className={`bg-subtle px-4 py-3 align-top text-sm font-medium ${className}`}>{children}</th>
+);

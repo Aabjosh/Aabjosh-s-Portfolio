@@ -1,125 +1,54 @@
 @import "tailwindcss";
-@import "@fontsource/poppins"; /* default 400 */
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-border: hsl(var(--border));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
-
-  --color-card: hsl(var(--card));
-
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-pulse-subtle: pulse-subtle 4s ease-in-out infinite;
-  --animate-pulse-slow: pulse-slow 3s ease-in infinite;
-  --animate-bounce-scroll: bounce-scroll 3s ease-in infinite;
-  --animate-fade-in: fade-in 0.7s ease-out forwards;
-  --animate-fade-in-delay-1: fade-in 0.7s ease-out 0.2s forwards;
-  --animate-fade-in-delay-2: fade-in 0.7s ease-out 0.4s forwards;
-  --animate-fade-in-delay-3: fade-in 0.7s ease-out 0.6s forwards;
-  --animate-fade-in-delay-4: fade-in 0.7s ease-out 0.8s forwards;
-  --animate-meteor: meteor 5s linear infinite;
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-  @keyframes pulse-subtle {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    30% {
-      opacity: 0.6;
-    }
-    60% {
-      opacity: 0.8;
-    }
-    80% {
-      opacity: 0.15;
-    }
-  }
-  @keyframes pulse-slow {
-    0%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: 0.65; /* Less dramatic than 0.1 */
-    }
-  }
-
-  @keyframes bounce-scroll {
-    0%, 100% {
-      transform: translateY(-10%);
-      animation-timing-function: cubic-bezier(0.9, 0, 1, 1);
-      opacity: 0.6;
-    }
-    50% {
-      transform: translateY(15%);
-      animation-timing-function: cubic-bezier(0,0.2, 0.4, 1);
-      opacity: 1;
-    }
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  @keyframes meteor {
-    0% {
-      transform: rotate(215deg) translateX(0);
-      opacity: 1;
-    }
-    70% {
-      opacity: 1;
-    }
-    100% {
-      transform: rotate(215deg) translateX(-500px);
-      opacity: 0;
-    }
-  }
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-subtle: var(--subtle);
+  --color-accent: var(--accent);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
 }
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    /* Left region: from the screen edge to where the main content starts */
+    --side-gutter: max(0px, (100vw - 90rem) / 2);
+    --sidebar-w: calc(var(--side-gutter) + 13rem);
 
-    --card: 262, 70%, 96%;
-
-    --primary: 265, 79%, 71%;
-    --primary-foreground: 210 40% 98%;
-
-    --border: 271 32% 91%;
-
-    --starColor: #310062;
+    --background: #ffffff;
+    --foreground: #172b4d;
+    --muted: #626f86;
+    --border: #e4e6ea;
+    --subtle: #f7f8f9;
+    --accent: #7c3aed;
+    --info: #f3eefe;
+    --success: #dcfff1;
+    --success-foreground: #216e4e;
+    --highlight: #fff4c2;
+    --highlight-foreground: #7a5c00;
   }
 
   .dark {
-    --background: 0 0% 0%;
-    --foreground: 213 31% 91%;
-
-    --card: 269, 52%, 12%;
-
-    --primary: 265, 79%, 62%;
-    --primary-foreground: 213 31% 91%;
-
-    --border: 271 33% 20%;
-
-    --starColor: white;
+    --background: #1d2125;
+    --foreground: #dee4ea;
+    --muted: #8c9bab;
+    --border: #2c333a;
+    --subtle: #22272b;
+    --accent: #b197fc;
+    --info: #261f3a;
+    --success: #1c3329;
+    --success-foreground: #7ee2b8;
+    --highlight: #3d3108;
+    --highlight-foreground: #f5d76e;
   }
 
   * {
@@ -131,119 +60,91 @@
   }
 
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
-    font-feature-settings: "rlig" 1, "calt" 1;
-    font-family: 'Poppins', sans-serif;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
   }
 }
 
-@utility container {
-  margin-inline: auto;
-  padding-inline: 2rem;
-
-  @media (width >= 640px) {
-    max-width: 640px;
-  }
-  @media (width >= 768px) {
-    max-width: 768px;
-  }
-  @media (width >= 1024px) {
-    max-width: 1024px;
-  }
-  @media (width >= 1280px) {
-    max-width: 1280px;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
-  }
+/* Northern lights: four faint colour bands, each drifting, stretching and
+   fading on its own rhythm (different durations so the motion never repeats in sync) */
+.aurora {
+  filter: blur(40px);
+  mask-image: linear-gradient(to top, black 30%, transparent);
 }
 
-@utility text-glow {
-  @apply relative;
-  text-shadow: 0 0 10px rgba(24, 176, 251, 0.5);
+.dark .aurora {
+  opacity: 0.85;
 }
 
-@utility card-hover {
-  @apply transition-transform duration-300 hover:scale-[1.02] hover:shadow-lg;
+.aurora-band {
+  position: absolute;
+  bottom: -20%;
+  width: 55%;
+  height: 90%;
+  border-radius: 50%;
+  mix-blend-mode: normal;
+  will-change: transform, opacity;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
 }
 
-@utility gradient-border {
-  @apply relative rounded-md;
-  background: linear-gradient(to right, hsl(var(--card)), hsl(var(--card)));
-  background-clip: padding-box;
-  border: 1px solid transparent;
+.aurora-purple {
+  left: -10%;
+  background: radial-gradient(closest-side, rgb(124 58 237 / 0.22), transparent);
+  animation-name: aurora-a;
+  animation-duration: 13s;
 }
 
-@utility cosmic-button {
-  @apply px-6 py-2 rounded-xl text-foreground font-medium bg-background border-4 border-primary/50 card-hover items-center hover:scale-110 hover:border-primary transition-transform duration-300;
+.aurora-blue {
+  left: 18%;
+  background: radial-gradient(closest-side, rgb(59 130 246 / 0.2), transparent);
+  animation-name: aurora-b;
+  animation-duration: 17s;
+  animation-delay: -4s;
 }
 
-@utility star {
-  @apply absolute rounded-full bg-(--starColor);
-  box-shadow: 0 0 12px 4px rgba(255, 255, 255, 0.4);
+.aurora-green {
+  left: 42%;
+  background: radial-gradient(closest-side, rgb(34 197 94 / 0.18), transparent);
+  animation-name: aurora-a;
+  animation-duration: 19s;
+  animation-delay: -9s;
 }
 
-@utility meteor {
-  @apply absolute bg-linear-to-r from-white via-white to-transparent rounded-full;
-  box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.3);
+.aurora-yellow {
+  left: 65%;
+  background: radial-gradient(closest-side, rgb(234 179 8 / 0.16), transparent);
+  animation-name: aurora-b;
+  animation-duration: 23s;
+  animation-delay: -2s;
 }
 
-.gradient-bg {
-    background: linear-gradient(
-        135deg,
-        hsl(var(--background)) 0%,
-        hsl(var(--card)) 25%,
-        hsl(var(--background)) 50%,
-        hsl(var(--card)) 75%,
-        hsl(var(--background)) 100%
-    );
-    background-size: 400% 400%;
-    animation: gradientShift 20s ease infinite;
+/* Sway sideways, stretch tall like a curtain, tilt, and shimmer */
+@keyframes aurora-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg) rotate(0deg); opacity: 0.7; }
+  25%  { transform: translate3d(12%, -8%, 0) scale(1.15, 1.35) skewX(-12deg) rotate(-4deg); opacity: 1; }
+  50%  { transform: translate3d(-6%, -14%, 0) scale(0.9, 1.6) skewX(8deg) rotate(3deg); opacity: 0.55; }
+  75%  { transform: translate3d(8%, -4%, 0) scale(1.25, 1.1) skewX(-6deg) rotate(-2deg); opacity: 0.9; }
+  100% { transform: translate3d(-10%, -10%, 0) scale(1.05, 1.45) skewX(14deg) rotate(5deg); opacity: 0.65; }
 }
 
-@keyframes gradientShift {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
+@keyframes aurora-b {
+  0%   { transform: translate3d(0, -6%, 0) scale(1.1, 1.3) skewX(10deg) rotate(3deg); opacity: 0.6; }
+  30%  { transform: translate3d(-14%, -12%, 0) scale(0.95, 1.65) skewX(-8deg) rotate(-5deg); opacity: 1; }
+  60%  { transform: translate3d(6%, 0, 0) scale(1.3, 1) skewX(4deg) rotate(2deg); opacity: 0.75; }
+  100% { transform: translate3d(12%, -16%, 0) scale(1, 1.5) skewX(-14deg) rotate(-3deg); opacity: 0.9; }
 }
 
-.blob-flare {
-    background: radial-gradient(circle, hsl(var(--primary) / 0.35) 0%, transparent 70%);
-    filter: blur(60px);
-    opacity: 0;
-    animation-name: blobPulse;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
+@media (prefers-reduced-motion: reduce) {
+  .aurora-band { animation: none; }
 }
 
-@keyframes blobPulse {
-    0% {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-    30% {
-        opacity: 1;
-        transform: scale(1.1);
-    }
-    60% {
-        opacity: 0.5;
-        transform: scale(0.95);
-    }
-    100% {
-        opacity: 0;
-        transform: scale(0.8);
-    }
-}
-
-#root {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: 0;
-  text-align: center;
+@utility link {
+  @apply text-accent underline-offset-4 hover:underline;
 }

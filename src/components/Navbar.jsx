@@ -1,89 +1,60 @@
-import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
-import links from '@/links.json'
+import { BookOpen, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import links from "@/links.json";
+import { ThemeToggle } from "./ThemeToggle.jsx";
 
 const navItems = [
-    {name: "Home", href: "/"},
-    {name: "About", href: "/#about"},
-	{name: "Projects", href: "/projects"},
-    {name: "Experience", href: "/#experience"},
-    {name: "Contact", href: "/#contact"},
-]
+    { name: "Home", href: "/" },
+    { name: "About", href: "/#about" },
+    { name: "Projects", href: "/projects" },
+    { name: "Experience", href: "/#experience" },
+    { name: "Contact", href: "/#contact" },
+];
 
-// why isnt this committing?
+const linkClass = "text-muted transition-colors hover:text-foreground";
 
 export const Navbar = () => {
-    const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 10)
-        }
-
-        window.addEventListener("scroll", handleScroll)
-        return () => window.removeEventListener("scroll", handleScroll)
-    }, []);
-
     return (
-        <nav className={cn(
-			"fixed w-full z-40 transition-all duration-300",
-			isScrolled ? "py-3 bg-background shadow-xs" : "py-5"
-		)}
-        >
+        <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-md">
+            <div className="flex h-14 items-center justify-between px-6 lg:pl-0 lg:pr-[calc(var(--side-gutter)+1.5rem)]">
+                <Link to="/" className="flex items-center gap-2 font-medium tracking-tight lg:w-(--sidebar-w) lg:justify-center">
+                    <BookOpen strokeWidth={1.5} className="h-5 w-5 text-foreground opacity-60" />
+                    Aabjosh-ipedia
+                </Link>
 
-            <div className="container flex items-center justify-center font-medium">
-                
-                {/* DESKTOP */}
-                <div className="hidden md:flex space-x-16 items-center">
-                    <a href={links.cv} target="_blank" rel="noopener noreferrer" className="px-3 py-1 rounded-xl bg-primary/50 card-hover hover:scale-110 hover:bg-primary hover:text-primary-foreground transition-transform duration-300">
-                        <span className="font-medium">My Resume</span>
+                <nav className="flex items-center gap-5 text-sm">
+                    <div className="hidden items-center gap-5 md:flex lg:hidden">
+                        {navItems.map((item) => (
+                            <Link key={item.name} to={item.href} className={linkClass}>{item.name}</Link>
+                        ))}
+                    </div>
+                    <a href={links.cv} target="_blank" rel="noopener noreferrer" className={`hidden md:inline ${linkClass}`}>
+                        Resume
                     </a>
-                    {navItems.map((item, key) => (
-                        <a key={key} href={item.href} className="text-foreground/80 hover:text-primary transition-colors duration-300">
-                            {item.name}
-                        </a>
-                    ))}
-                </div>
-
-                {/* MOBILE */}
-
-                <button 
-                    onClick={() => setIsMenuOpen((prev) => !prev)} 
-                    className="md:hidden p-2 text-foreground z-50"
-                    aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
+                    <ThemeToggle />
+                    <button
+                        onClick={() => setIsMenuOpen((prev) => !prev)}
+                        className="p-1.5 text-muted md:hidden"
+                        aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                     >
-                    {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-                </button>
-
-                    {/* Blurred overlay with nav */}
-                <div
-					className={cn(
-						"fixed inset-0 bg-background/20 backdrop-blur-xl z-40 flex flex-col items-center justify-center",
-						"transition-all duration-300 md:hidden",
-						isMenuOpen
-						? "opacity-100 pointer-events-auto"
-						: "opacity-0 pointer-events-none"
-					)}
-					>
-					<div className="flex flex-col space-y-8 text-xl">
-                        <a href={links.cv} target="_blank" rel="noopener noreferrer" className="px-3 py-1 rounded-xl bg-primary/50 card-hover hover:scale-110 hover:bg-primary hover:text-primary-foreground transition-transform duration-300">
-                            <span className="font-medium">My Resume</span>
-                        </a>
-						{navItems.map((item, key) => (
-						<a
-							key={key}
-							href={item.href}
-							className="text-foreground/80 hover:text-primary transition-colors duration-300"
-							onClick={() => setIsMenuOpen(false)}
-						>
-							{item.name}
-						</a>
-						))}
-					</div>
-				</div>
+                        {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
+                    </button>
+                </nav>
             </div>
-        </nav>
+
+            {isMenuOpen && (
+                <nav className="flex flex-col gap-3 border-t px-6 py-4 text-sm md:hidden">
+                    {navItems.map((item) => (
+                        <Link key={item.name} to={item.href} onClick={() => setIsMenuOpen(false)} className={linkClass}>
+                            {item.name}
+                        </Link>
+                    ))}
+                    <a href={links.cv} target="_blank" rel="noopener noreferrer" className={linkClass}>Resume</a>
+                </nav>
+            )}
+        </header>
     );
 };

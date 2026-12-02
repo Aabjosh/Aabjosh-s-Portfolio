@@ -1,12 +1,24 @@
 export const projects = [
     {
         id: 0,
-        title: "Hack Canada: AutoniMake",
-        description_simple: "A plug-and-play AI vision platform that lets anyone train a camera to recognize faces, gestures, or objects in minutes and control robotic peripherals accordingly.",
+        title: "Hack the North: Bob",
+        description_simple: "A voice-commanded robot that finds and drives to objects on request, combining YOLO object detection, single-camera distance estimation and obstacle-aware navigation on a Raspberry Pi, with offline voice commands on an ESP32-S3.",
+        description: ["Tell Bob what to find, and it goes and finds it. Built at Hack the North 2026, Bob is a voice-commanded robot my team of three created to let anyone direct a robot with plain speech, no controller needed. Spoken commands are classified into movements by an offline TensorFlow Lite model on an ESP32-S3, while a Raspberry Pi in Bob's head handles vision and navigation.",
+                        "My focus was on the vision and navigation side of the system: I built the object detection pipeline using YOLO and OpenCV, matching the object named in a voice command to a detection class and picking out the target and obstacles in every frame. I also handled the robot's spatial awareness, calibrating the camera's intrinsics and using known real-world object sizes (and MediaPipe pose for people) so Bob could accurately tell distance from a single camera, prioritizing whichever obstacle was closest.",
+                        "This meant turning detections into real movement, not just bounding boxes on a screen. I wrote the search routine that sweeps Bob's head left and right until it locks onto the target, and the navigator that centres the target, rotates the body so the casters face it, and drives forward until it stops 0.3 m away. If an obstacle came within a metre of its path, Bob steered around it and relocated the target from its last known position, with every decision sent to the ESP32 over serial."],
+        image: "/projects/bob_distances.jpg",
+        tags: ["YOLO", "OpenCV", "Raspberry Pi", "ESP32", "Python"],
+        projectLink: "https://devpost.com/software/bob-x6sy1t",
+    },
+    {
+        id: 0,
+        title: "Hack Canada: Autonimake",
+        description_simple: "A plug-and-play AI vision platform that cuts robotics integration time from days to minutes: train a camera to recognize faces, gestures or objects in under 30 minutes and drive robotic peripherals with it.",
         description: ["In 20 minutes, we trained a rover to navigate by recognizing our faces. In another 20, we built a sign language translator from scratch. Same camera, same platform, different peripherals. Autonimake is hitting at what machine intelligence is headed towards: a plug-and-play AI vision platform for robotics, but built in under 36 hours for Hack Canada.", 
                         "The idea came from how up to 80% of robotics development time goes toward system integration rather than the actual application. The tools and the AI exist, but getting them to work together is still a hurdle, especially without a background in machine learning. Our solution is to simply open our web app (built with Google Antigravity), take videos of whatever you want to recognize, whether it’s faces, gestures, or objects, and tag them with names. Less than half an hour later our lightweight CNN built with PyTorch is ready.", 
-                        "Predictions are sent using from our Raspberry Pi hub over USBc cables to ESP32-based peripherals, controlling whatever you have connected. For example, a drivebase, a display, a robotic arm. We built this for anyone who has a problem that needs a robot but not the resources to build one from scratch. The same camera that steered our rover with faces was translating sign language less than an hour later."],
+                        "Predictions are sent from our Raspberry Pi hub over USB-C cables to ESP32-based peripherals, controlling whatever you have connected. For example, a drivebase, a display, a robotic arm. We built this for anyone who has a problem that needs a robot but not the resources to build one from scratch. The same camera that steered our rover with faces was translating sign language less than an hour later."],
         image: "/projects/IMG_0420.jpg",
+        imagePosition: "bottom", // keep the robot in frame when cropped
         tags: ["PyTorch", "OpenCV", "Raspberry Pi", "UART", "ESP32"],
         projectLink: "https://github.com/Aabjosh/Autonimake/blob/main/README.md",
     },
@@ -46,7 +58,7 @@ export const projects = [
     {
         id: 0,
         title: "StrobeShield",
-        description_simple: "An award-winning hackathon project glasses that use flickering light-triggered photoresistors to polarize their lenses and prevent photo epilepsy seizures, with real-time event logging.",
+        description_simple: "Award-winning hackathon glasses that use photoresistors to detect flickering light and polarize their lenses to help prevent photosensitive epileptic seizures, with real-time event logging.",
         description: ["StrobeShield won Best Hardware Hack at EurekaHACKS. It's a pair of glasses that catches fast, seizure-triggering light flashes and polarizes the lenses right when it detects one, to help protect people with photosensitive epilepsy.",
                         "I helped design the full schematic, wiring together a Raspberry Pi, a motor for the polarizing mechanism, and photoresistors to pick up changes in light hitting the lenses. I also did all the CAD work, modeling every 3D printed part that holds the electronics and mounts onto a normal pair of glasses without making them too bulky to wear.", 
                         "On the software side, I wrote the core detection algorithm in MicroPython, tuned to pick up fast flash patterns in real time instead of just reacting to normal changes in ambient light, so it only triggers when there's an actual flash risk. I also built an event logging API that sends data over Wi-Fi, so every flash it catches gets logged, giving a real record over time instead of just a one-time reaction.", 

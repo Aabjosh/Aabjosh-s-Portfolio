@@ -1,65 +1,41 @@
-import { BookOpen, ArrowLeft } from "lucide-react";
-import { Link } from "react-router-dom";
-import { Navbar } from "../components/SimpleNavbar.jsx";
-import { ThemeToggle } from "../components/ThemeToggle.jsx";
-import { Footer } from "../components/Footer.jsx";
+import { PageLayout } from "../components/PageLayout.jsx";
+import { ExternalLink, InfoPanel } from "../components/Section.jsx";
 import { projects } from "@/projectsData";
-import '@fontsource/poppins';
 
 export const Projects = () => {
     return (
-        <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-            <ThemeToggle />
-            <Navbar />
-            <main className="pt-32 pb-16 px-4">
-                <div className="container mx-auto max-w-5xl">
+        <PageLayout
+            title="Projects"
+            toc={projects.map((p, i) => ({ name: p.title, href: `/projects#project-${i}` }))}
+        >
+            <div className="mt-6">
+                <InfoPanel>A closer look at some systems and software I've built.</InfoPanel>
+            </div>
 
-                    <h1 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-                        Featured Projects
-                    </h1>
-                    <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto font-medium text-foreground/80">
-                        A closer look at some systems and software I've built. More coming soon!
-                    </p>
+            {projects.map((project, i) => (
+                <article key={project.title} id={`project-${i}`} className="flow-root scroll-mt-20 pt-12">
+                    <h2 className="text-xl font-semibold tracking-tight">{project.title}</h2>
+                    <p className="mt-1 mb-6 text-xs text-muted">{project.tags.join(" · ")}</p>
 
-                    <div className="grid grid-cols-1 gap-4">
-                        {projects.map((project) => (
-                            <div key={project.id} className="group flex gap-4 p-4 bg-card/50 rounded-3xl overflow-hidden shadow-xs card-hover backdrop-blur-xs border-2">
-                                <div className="w-60 md:w-75 flex-shrink-0 rounded-2xl overflow-hidden">
-                                    <img 
-                                        src={project.image} 
-                                        alt={project.title} 
-                                        className="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105" 
-                                    />
-                                </div>
+                    {project.image && (
+                        <figure className="mb-4 overflow-hidden rounded-md border bg-subtle sm:float-right sm:mb-2 sm:ml-6 sm:w-56">
+                            <img src={project.image} alt={project.title} style={{ objectPosition: project.imagePosition }} className="aspect-video w-full object-cover sm:aspect-[4/3]" />
+                        </figure>
+                    )}
 
-                                <div className="flex-1 min-w-0">
-                                    <h3 className="text-2xl font-bold mb-4 text-primary">{project.title}</h3>
-                                    <div className="flex flex-wrap gap-2 mb-6 justify-center">
-                                        {project.tags.map((tag) => (
-                                            <span key={tag} className="px-2 py-1 text-xs font-medium rounded-full border-2 bg-primary/50 text-secondary-foreground">
-                                                {tag}
-                                            </span>
-                                        ))}
-                                    </div>
-                                    <div className="mb-6">
-                                        {project.description.map((para) => (
-                                            <p key={para} className="text-muted-foreground mb-2 text-sm text-left">
-                                                {para}
-                                            </p>
-                                        ))}
-                                    </div>
-                                    {project.projectLink !== "NO_LINK" && (
-                                        <a href={project.projectLink} target="_blank" rel="noopener noreferrer" className="text-primary hover:text-foreground transition-colors duration-300 flex items-center gap-2 justify-center">
-                                            <BookOpen size={18}/> <span className="text-sm">Read More</span>
-                                        </a>
-                                    )}
-                                </div>
-                            </div>
+                    <div className="space-y-4 text-[15px]">
+                        {project.description.map((para, j) => (
+                            <p key={j}>{para}</p>
                         ))}
                     </div>
-                </div>
-            </main>
-            <Footer />
-        </div>
+
+                    {project.projectLink !== "NO_LINK" && (
+                        <ExternalLink href={project.projectLink} className="link mt-6 inline-block text-sm">
+                            Read more →
+                        </ExternalLink>
+                    )}
+                </article>
+            ))}
+        </PageLayout>
     );
 };

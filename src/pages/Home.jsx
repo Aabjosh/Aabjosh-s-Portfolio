@@ -1,41 +1,38 @@
-import { AboutSection } from "../components/AboutSection.jsx";
+import { PageLayout } from "../components/PageLayout.jsx";
 import { HomeSection } from "../components/HomeSection.jsx";
-import { Navbar } from "../components/Navbar.jsx";
-import { ThemeToggle } from "../components/ThemeToggle.jsx";
-import { StarBackground } from "@/components/StarBackground"
-import { GradientBackground } from "@/components/GradientBackground"
-import '@fontsource/poppins';
-import { SkillsSection } from "../components/SkillsSection.jsx";
-import { ExperienceSection } from "../components/ExperienceSection.jsx";
+import { AboutSection } from "../components/AboutSection.jsx";
 import { ProjectsSection } from "../components/ProjectsSection.jsx";
+import { ExperienceSection } from "../components/ExperienceSection.jsx";
 import { ContactSection } from "../components/ContactSection.jsx";
-import { Footer } from "../components/Footer.jsx";
+import { experienceId, work } from "@/experienceData";
+import { projects } from "@/projectsData";
 
+const toc = [
+    { name: "About", href: "/#about" },
+    {
+        name: "Projects",
+        href: "/#projects",
+        children: projects.map((p, i) => ({ name: p.title, href: `/#home-project-${i}` })),
+    },
+    {
+        name: "Experience",
+        href: "/#experience",
+        children: work.map((exp) => ({
+            name: exp.position ? `${exp.position}, ${exp.name.replace(/ \(.*\)/, "")}` : exp.name,
+            href: `/#${experienceId(exp)}`,
+        })),
+    },
+    { name: "Education", href: "/#education" },
+    { name: "Contact", href: "/#contact" },
+];
 
 export const Home = () => {
     return (
-        <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
-            {/* THEME TOGGLE */}
-            <ThemeToggle />
-
-            {/* BACKGROUND */}
-            {/* <GradientBackground>
-
-            </GradientBackground> */}
-            {/* NAVBAR */}
-            <Navbar>
-                
-            </Navbar>
-            {/* MAIN CONTENT */}
-            <main>
-                <HomeSection />
-                <AboutSection />
-                <ProjectsSection />
-                <ExperienceSection />
-                <ContactSection />
-            </main>
-            {/* FOOTER */}
-            <Footer />
-        </div>
+        <PageLayout title="Home" intro={<HomeSection />} toc={toc}>
+            <AboutSection />
+            <ProjectsSection />
+            <ExperienceSection />
+            <ContactSection />
+        </PageLayout>
     );
 };

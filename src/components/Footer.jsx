@@ -1,7 +1,7 @@
 export const Footer = () => {
   return (
-    <footer className="text-center">
-      &copy; {new Date().getFullYear()} aabjosh.com. All rights reserved.
+    <footer className="mt-16 border-t py-8 text-sm text-muted">
+      &copy; {new Date().getFullYear()} Aabjosh Singh
     </footer>
   );
 };

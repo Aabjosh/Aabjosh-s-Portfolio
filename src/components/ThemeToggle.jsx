@@ -1,52 +1,29 @@
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import {cn} from "@/lib/utils";
 
 export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(true); // Start with true for dark mode
-    
+    const [isDarkMode, setIsDarkMode] = useState(true);
+
     useEffect(() => {
-        const storedTheme = localStorage.getItem("theme");
-        
-        if (storedTheme) {
-            if (storedTheme === "dark") {
-                setIsDarkMode(true);
-                document.documentElement.classList.add("dark");
-            } else {
-                setIsDarkMode(false);
-                document.documentElement.classList.remove("dark");
-            }
-        } else {
-            setIsDarkMode(true);
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-        }
+        const dark = localStorage.getItem("theme") !== "light";
+        setIsDarkMode(dark);
+        document.documentElement.classList.toggle("dark", dark);
     }, []);
-    
+
     const toggleTheme = () => {
-        if (isDarkMode) {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
-            setIsDarkMode(false);
-        } else {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-            setIsDarkMode(true);
-        }
+        const dark = !isDarkMode;
+        setIsDarkMode(dark);
+        document.documentElement.classList.toggle("dark", dark);
+        localStorage.setItem("theme", dark ? "dark" : "light");
     };
-    
+
     return (
-        <button onClick={toggleTheme} 
-            className={cn(
-                "fixed bottom-5 right-5 z-50 p-2 rounded-full transition-colors duration-300",
-                "focus:outline-none" // Fixed typo: "outlin-hidden" -> "outline-none"
-            )}
+        <button
+            onClick={toggleTheme}
+            aria-label="Toggle theme"
+            className="p-1.5 text-muted transition-colors hover:text-foreground"
         >
-            {isDarkMode ? (
-                <Sun className="h-6 w-6 text-yellow-300" />
-            ) : (
-                <Moon className="h-6 w-6 text-blue-600" />
-            )}
+            {isDarkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </button>
     );
 };

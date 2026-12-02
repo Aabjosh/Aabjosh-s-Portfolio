@@ -12,11 +12,18 @@ const ExperiencePreview = () => (
                 const lastInGroup = r === roles.length - 1;
                 // Dashed line between roles of the same organization, solid between organizations
                 const divider = lastInGroup ? "" : "border-dashed";
+                // Phones: rows of the same organization read as one card (no divider or gap between them)
+                const mobileGroup = [
+                    lastInGroup ? "" : "max-sm:border-b-0! max-sm:pb-0!",
+                    r === 0 ? "" : "max-sm:pt-0!",
+                ].join(" ");
+                // Phones: indent roles and dates to line up with the organization name (past the logo)
+                const mobileIndent = "max-sm:pl-[3.75rem]";
                 return (
                     <tr
                         key={exp.name + role.position + role.timeframe}
                         id={r === 0 ? experienceId(exp) : undefined}
-                        className="scroll-mt-20"
+                        className={`scroll-mt-20 ${mobileGroup}`}
                     >
                         {r === 0 && (
                             <Td className="w-52" rowSpan={roles.length}>
@@ -38,10 +45,10 @@ const ExperiencePreview = () => (
                                 </div>
                             </Td>
                         )}
-                        <Td className={divider}>
+                        <Td className={`${divider} ${mobileIndent}`}>
                             <Link to={`/experience#${roleId(exp, role)}`} className="link">{role.position}</Link>
                         </Td>
-                        <Td className={`whitespace-nowrap text-sm text-muted tabular-nums ${divider}`}>{role.timeframe}</Td>
+                        <Td className={`whitespace-nowrap text-sm text-muted tabular-nums ${divider} ${mobileIndent}`}>{role.timeframe}</Td>
                     </tr>
                 );
             });

@@ -145,6 +145,37 @@
   .aurora-band { animation: none; }
 }
 
+/* Faint flowing circuit board behind the main content */
+.circuit-traces {
+  color: var(--foreground);
+  opacity: 0.06;
+}
+
+.dark .circuit-traces {
+  opacity: 0.08;
+}
+
+.circuit-pulses {
+  stroke: var(--foreground);
+  opacity: 0.25;
+}
+
+.circuit-pulse {
+  stroke-dasharray: 5 95;
+  animation-name: circuit-flow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes circuit-flow {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circuit-pulses { display: none; }
+}
+
 @utility link {
   @apply text-accent underline-offset-4 hover:underline;
 }

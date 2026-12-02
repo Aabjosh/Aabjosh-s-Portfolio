@@ -5,6 +5,7 @@ import { ChevronRight } from "lucide-react";
 import { Navbar } from "./Navbar.jsx";
 import { Sidebar } from "./Sidebar.jsx";
 import { Footer } from "./Footer.jsx";
+import { CircuitBackground } from "./CircuitBackground.jsx";
 import { SPACE_NAME } from "@/siteConfig";
 
 // Stamped by Vite at build time (see vite.config.js), so it updates on every deploy.
@@ -81,8 +82,9 @@ export const PageLayout = ({ breadcrumbs = [], title, intro, toc, children }) =>
 
     return (
         <div className="min-h-screen overflow-x-clip">
+            <CircuitBackground />
             {/* Faint northern-lights glow along the bottom of the screen */}
-            <div aria-hidden="true" className="aurora pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-[325px] overflow-hidden lg:left-(--sidebar-w)">
+            <div aria-hidden="true" className="aurora pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-[217px] overflow-hidden lg:left-(--sidebar-w)">
                 <span className="aurora-band aurora-purple" />
                 <span className="aurora-band aurora-blue" />
                 <span className="aurora-band aurora-green" />

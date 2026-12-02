@@ -2,10 +2,10 @@ import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(true);
+    const [isDarkMode, setIsDarkMode] = useState(false);
 
     useEffect(() => {
-        const dark = localStorage.getItem("theme") !== "light";
+        const dark = localStorage.getItem("theme") === "dark";
         setIsDarkMode(dark);
         document.documentElement.classList.toggle("dark", dark);
     }, []);

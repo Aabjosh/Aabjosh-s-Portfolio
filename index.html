@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +8,8 @@
     
     <title>Aabjosh-ipedia</title>
     <script>
-      // Apply the saved theme before first paint (dark unless the visitor chose light)
-      try { if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark"); } catch (e) {}
+      // Apply the saved theme before first paint (light unless the visitor chose dark)
+      try { if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
     </script>
     <style>
       /* Loading splash: an open book draws open, two pages flip, then the splash fades out */

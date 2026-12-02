@@ -7,6 +7,34 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     
     <title>Aabjosh-ipedia</title>
+    <script>
+      // Apply the saved theme before first paint (dark unless the visitor chose light)
+      try { if (localStorage.getItem("theme") === "light") document.documentElement.classList.remove("dark"); } catch (e) {}
+    </script>
+    <style>
+      /* Loading splash: an open book draws open, two pages flip, then the splash fades out */
+      #splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: #ffffff; color: #172b4d; --ink: #7c3aed;
+        --green: #216e4e; --yellow: #7a5c00; --red: #b42318;
+        animation: splash-out 0.4s ease 2.6s forwards; }
+      .dark #splash { background: #1d2125; color: #dee4ea; --ink: #b197fc; --green: #7ee2b8; --yellow: #f5d76e; --red: #f97066; }
+      /* Name fades in once the book is open, then holds ~1s before the splash fades */
+      #splash p { margin: 0; font: 500 18px/1 "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        letter-spacing: -0.01em; opacity: 0; transform: translateY(4px); animation: name-in 0.4s ease-out 1.2s forwards; }
+      @keyframes name-in { to { opacity: 1; transform: none; } }
+      #splash svg { width: 56px; height: 56px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+      #splash .flip { transform-box: view-box; transform-origin: 12px 12px; }
+      #splash .cover { transform: scaleX(-1); animation: book-open 0.5s cubic-bezier(.3,.7,.4,1) 0.1s forwards; }
+      /* Each page flips in one of the site's status colours */
+      #splash .page { opacity: 0; stroke-opacity: 0.85; animation: page-turn 0.45s ease-in-out forwards; }
+      #splash .p1 { stroke: var(--green); animation-delay: 0.5s; }
+      #splash .p2 { stroke: var(--yellow); animation-delay: 0.65s; }
+      #splash .p3 { stroke: var(--red); animation-delay: 0.8s; }
+      @keyframes book-open { to { transform: scaleX(1); } }
+      @keyframes page-turn { 0% { opacity: 1; transform: scaleX(1); } 90% { opacity: 1; } 100% { opacity: 0; transform: scaleX(-1); } }
+      @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { #splash { display: none; } }
+    </style>
     <meta property="og:title" content="Aabjosh Singh" />
     <meta property="og:description" content="Mechatronics Engineering student at the University of Waterloo building robotics, firmware and assistive medical technology." />
     <meta property="og:image" content="https://aabjosh.com/IMG_6072.png" />
@@ -15,6 +43,22 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 7a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3" />
+        <path class="flip page p1" d="M12 7a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3" />
+        <path class="flip page p2" d="M12 7a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3" />
+        <path class="flip page p3" d="M12 7a4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3" />
+        <path class="flip cover" d="M12 7a4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3" />
+        <path d="M12 7v14" />
+      </svg>
+      <p>Aabjosh-ipedia</p>
+    </div>
+    <script>
+      document.getElementById("splash").addEventListener("animationend", function (e) {
+        if (e.animationName === "splash-out") this.remove();
+      });
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

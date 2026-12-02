@@ -14,8 +14,8 @@ const ExperiencePreview = () => (
                 const divider = lastInGroup ? "" : "border-dashed";
                 // Phones: rows of the same organization read as one card (no divider or gap between them)
                 const mobileGroup = [
-                    lastInGroup ? "" : "max-sm:border-b-0! max-sm:pb-0!",
-                    r === 0 ? "" : "max-sm:pt-0!",
+                    lastInGroup ? "" : "max-sm:border-b-0! max-sm:[&>td:last-child]:pb-1!",
+                    r === 0 ? "" : "max-sm:[&>td:first-child]:pt-1!",
                 ].join(" ");
                 // Phones: indent roles and dates to line up with the organization name (past the logo)
                 const mobileIndent = "max-sm:pl-[3.75rem]";

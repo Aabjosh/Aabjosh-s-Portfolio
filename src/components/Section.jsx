@@ -54,7 +54,8 @@ export const Lozenge = ({ children, tone = "highlight" }) => {
 const mobileStack = [
     "max-sm:block max-sm:[&_tbody]:block max-sm:[&_tr]:block max-sm:[&_td]:block max-sm:[&_th]:block",
     "max-sm:[&_td]:w-auto max-sm:[&_th]:w-auto max-sm:[&_td]:min-w-0",
-    "max-sm:[&_td]:py-1 max-sm:[&_tr]:py-2.5",
+    // Card spacing sits on the first/last data cells (not the row), so grey label cells reach the edges
+    "max-sm:[&_td]:py-1 max-sm:[&_td:first-child]:pt-3 max-sm:[&_td:last-child]:pb-3",
 ].join(" ");
 
 export const Table = ({ headers, children }) => (

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { CurrentDot, ExternalLink, Lozenge, Section, NotePanel, Table, Td } from "./Section.jsx"
+import { CurrentDot, CurrentKey, ExternalLink, Section, NotePanel, Table, Td } from "./Section.jsx"
 import { education, experienceId, roleId, rolesOf, work } from "@/experienceData"
 
 // Compact preview for the home page: one row per role, the organization cell spans all of its roles,
@@ -37,9 +37,6 @@ const ExperiencePreview = () => (
                                         <ExternalLink href={exp.external} className="font-semibold leading-snug transition-colors hover:text-accent">
                                             {exp.name}
                                         </ExternalLink>
-                                        {exp.timeframe.includes("Present") && (
-                                            <div className="mt-1"><Lozenge tone="accent">Current</Lozenge></div>
-                                        )}
                                         {exp.tagline && <p className="mt-1.5 text-xs leading-snug text-muted">{exp.tagline}</p>}
                                     </div>
                                 </div>
@@ -62,6 +59,7 @@ export const ExperienceSection = () => {
     return (
         <>
             <Section id="experience" title="Experience Summary">
+                <CurrentKey className="-mt-2 mb-3" />
                 <ExperiencePreview />
 
                 <div className="mt-6">

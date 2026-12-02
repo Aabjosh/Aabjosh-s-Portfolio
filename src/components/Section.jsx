@@ -36,6 +36,14 @@ export const CurrentDot = () => (
     </span>
 );
 
+// Tiny legend explaining the green dot
+export const CurrentKey = ({ className = "" }) => (
+    <p className={`flex items-center gap-1.5 text-xs text-muted ${className}`}>
+        <span className="h-2 w-2 rounded-full bg-[#22c55e]" aria-hidden="true" />
+        Current role
+    </p>
+);
+
 // Confluence-style status lozenge
 // tone: "success" (green, e.g. Current), "inverse" (muted fill, e.g. Author),
 // "highlight" (yellow), "danger" (red), "accent" (purple) or "neutral" (grey)

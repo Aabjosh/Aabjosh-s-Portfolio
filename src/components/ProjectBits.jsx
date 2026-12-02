@@ -15,7 +15,7 @@ export const IssueTitle = ({ project, href, size = "sm" }) => {
         <>
             <CircleDot
                 aria-hidden="true"
-                className={`mr-1.5 inline-block align-[-0.15em] text-success-foreground ${icon}`}
+                className={`mr-1.5 inline-block align-[-0.15em] text-accent ${icon}`}
             />
             {title}
             <span className="ml-1.5 font-normal text-muted tabular-nums">#{project.key}</span>

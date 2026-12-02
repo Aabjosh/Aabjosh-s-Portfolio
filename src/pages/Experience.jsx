@@ -1,5 +1,5 @@
 import { PageLayout } from "../components/PageLayout.jsx";
-import { CurrentDot, ExternalLink, InfoPanel, Lozenge, Table, Td } from "../components/Section.jsx";
+import { CurrentDot, CurrentKey, ExternalLink, InfoPanel, Table, Td } from "../components/Section.jsx";
 import { experienceId, roleId, rolesOf, work } from "@/experienceData";
 
 const Bullets = ({ items }) => (
@@ -22,7 +22,6 @@ const OrganizationSection = ({ exp }) => (
                     <ExternalLink href={exp.external} className="transition-colors hover:text-accent">
                         {exp.name}
                     </ExternalLink>
-                    {exp.timeframe.includes("Present") && <Lozenge tone="accent">Current</Lozenge>}
                 </h2>
                 {exp.tagline && <p className="mt-0.5 text-sm text-muted">{exp.tagline}</p>}
             </div>
@@ -57,6 +56,7 @@ export const Experience = () => {
         >
             <div className="mt-6">
                 <InfoPanel>A detailed outline of my roles, what I worked on and what I delivered.</InfoPanel>
+                <CurrentKey className="mt-3" />
             </div>
 
             {work.map((exp) => (

@@ -62,7 +62,7 @@ export const ProfilePopover = ({ active = false, size }) => {
                 aria-haspopup="dialog"
                 aria-expanded={Boolean(position)}
                 aria-label="Show profile"
-                className="shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                className="flex shrink-0 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
                 <UserAvatar active={active} size={size} />
             </button>

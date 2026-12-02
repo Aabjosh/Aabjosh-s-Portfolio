@@ -60,7 +60,7 @@ const TocItem = ({ item }) => {
 };
 
 const TableOfContents = ({ items }) => (
-    <nav className="mt-6 hidden md:block" aria-label="Table of Contents">
+    <nav className="mt-6" aria-label="Table of Contents">
         <p className="mb-2 text-sm font-medium">Table of Contents</p>
         <ul className="space-y-1 text-sm">
             {items.map((item) => <TocItem key={item.href} item={item} />)}

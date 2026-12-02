@@ -10,6 +10,8 @@ const tree = [
         href: "/",
         children: [
             { name: "About Me", href: "/#about" },
+            { name: "Project Summary", href: "/#projects" },
+            { name: "Experience Summary", href: "/#experience" },
             { name: "Education", href: "/#education" },
             { name: "Contact", href: "/#contact" },
         ],

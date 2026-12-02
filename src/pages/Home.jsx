@@ -10,12 +10,12 @@ import { projects } from "@/projectsData";
 const toc = [
     { name: "About Me", href: "/#about" },
     {
-        name: "Projects",
+        name: "Project Summary",
         href: "/#projects",
-        children: projects.map((p, i) => ({ name: p.title, href: `/#home-project-${i}` })),
+        children: projects.flatMap((p, i) => (p.featured ? [{ name: p.title, href: `/#home-project-${i}` }] : [])),
     },
     {
-        name: "Experience",
+        name: "Experience Summary",
         href: "/#experience",
         children: work.map((exp) => ({
             name: exp.name,

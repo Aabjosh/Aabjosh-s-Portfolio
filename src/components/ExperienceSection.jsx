@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { ExternalLink, Lozenge, Section, SuccessPanel, Table, Td } from "./Section.jsx"
+import { CurrentDot, ExternalLink, Lozenge, Section, NotePanel, Table, Td } from "./Section.jsx"
 import { education, experienceId, roleId, rolesOf, work } from "@/experienceData"
 
 // Compact preview for the home page: one row per role, the organization cell spans all of its roles,
@@ -38,7 +38,7 @@ const ExperiencePreview = () => (
                                             {exp.name}
                                         </ExternalLink>
                                         {exp.timeframe.includes("Present") && (
-                                            <div className="mt-1"><Lozenge>Current</Lozenge></div>
+                                            <div className="mt-1"><Lozenge tone="accent">Current</Lozenge></div>
                                         )}
                                         {exp.tagline && <p className="mt-1.5 text-xs leading-snug text-muted">{exp.tagline}</p>}
                                     </div>
@@ -47,6 +47,7 @@ const ExperiencePreview = () => (
                         )}
                         <Td className={`${divider} ${mobileIndent}`}>
                             <Link to={`/experience#${roleId(exp, role)}`} className="underline-offset-4 transition-colors hover:text-accent hover:underline">{role.position}</Link>
+                            {role.timeframe.includes("Present") && <CurrentDot />}
                         </Td>
                         <Td className={`whitespace-nowrap text-sm text-muted tabular-nums ${divider} ${mobileIndent}`}>{role.timeframe}</Td>
                     </tr>
@@ -60,13 +61,13 @@ const ExperiencePreview = () => (
 export const ExperienceSection = () => {
     return (
         <>
-            <Section id="experience" title="Experience">
+            <Section id="experience" title="Experience Summary">
                 <ExperiencePreview />
 
                 <div className="mt-6">
-                    <SuccessPanel>
+                    <NotePanel>
                         Want more detail? <Link to="/experience" className="link font-medium">Read the full breakdown of my experience →</Link>
-                    </SuccessPanel>
+                    </NotePanel>
                 </div>
             </Section>
 

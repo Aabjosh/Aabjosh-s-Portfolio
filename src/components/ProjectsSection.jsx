@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { projects } from "@/projectsData";
-import { Section, SuccessPanel, Table, Td } from "./Section.jsx";
+import { Section, NotePanel, Table, Td } from "./Section.jsx";
 import { IssueTitle, Labels } from "./ProjectBits.jsx";
 
 export const ProjectsSection = () => {
     return (
-        <Section id="projects" title="Projects">
+        <Section id="projects" title="Project Summary">
             <Table headers={["Image", "Project", "Stack"]}>
-                {projects.map((project, i) => (
+                {/* Only featured projects; `i` stays the index in the full list so links match the Projects page */}
+                {projects.map((project, i) => !project.featured ? null : (
                     <tr key={project.title} id={`home-project-${i}`} className="group scroll-mt-20">
                         <Td className="w-28 pr-0">
                             <Link to={`/projects#project-${i}`}>
@@ -38,9 +39,10 @@ export const ProjectsSection = () => {
             </Table>
 
             <div className="mt-6">
-                <SuccessPanel>
-                    Want the in-depth version? <Link to="/projects" className="link font-medium">Read the full project write-ups →</Link>
-                </SuccessPanel>
+                <NotePanel>
+                    These are just a few of my projects.{" "}
+                    <Link to="/projects" className="link font-medium">See all of them with full write-ups →</Link>
+                </NotePanel>
             </div>
         </Section>
     );

@@ -1,5 +1,5 @@
 import { PageLayout } from "../components/PageLayout.jsx";
-import { ExternalLink, InfoPanel, Lozenge, Table, Td } from "../components/Section.jsx";
+import { CurrentDot, ExternalLink, InfoPanel, Lozenge, Table, Td } from "../components/Section.jsx";
 import { experienceId, roleId, rolesOf, work } from "@/experienceData";
 
 const Bullets = ({ items }) => (
@@ -22,7 +22,7 @@ const OrganizationSection = ({ exp }) => (
                     <ExternalLink href={exp.external} className="transition-colors hover:text-accent">
                         {exp.name}
                     </ExternalLink>
-                    {exp.timeframe.includes("Present") && <Lozenge>Current</Lozenge>}
+                    {exp.timeframe.includes("Present") && <Lozenge tone="accent">Current</Lozenge>}
                 </h2>
                 {exp.tagline && <p className="mt-0.5 text-sm text-muted">{exp.tagline}</p>}
             </div>
@@ -32,7 +32,10 @@ const OrganizationSection = ({ exp }) => (
             {rolesOf(exp).map((role) => (
                 <tr key={role.position + role.timeframe}>
                     <Td className="w-56 scroll-mt-20" id={roleId(exp, role)}>
-                        <p className="font-medium">{role.position}</p>
+                        <p className="font-medium">
+                            {role.position}
+                            {role.timeframe.includes("Present") && <CurrentDot />}
+                        </p>
                         <p className="mt-0.5 text-sm text-muted tabular-nums">{role.timeframe}</p>
                     </Td>
                     <Td>{role.bullets && <Bullets items={role.bullets} />}</Td>

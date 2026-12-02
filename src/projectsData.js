@@ -2,6 +2,7 @@ export const projects = [
     {
         id: 0,
         title: "Hack the North: Bob",
+        featured: true, // home page Project Summary: most impressive for firmware / robotics roles
         year: 2026,
         description_simple: "A voice-commanded robot that finds and drives to objects on request, combining YOLO object detection, single-camera distance estimation and obstacle-aware navigation on a Raspberry Pi, with offline voice commands on an ESP32-S3.",
         description: ["Tell Bob what to find, and it goes and finds it. Built at Hack the North 2026, Bob is a voice-commanded robot my team of three created to let anyone direct a robot with plain speech, no controller needed. Spoken commands are classified into movements by an offline TensorFlow Lite model on an ESP32-S3, while a Raspberry Pi in Bob's head handles vision and navigation.",
@@ -14,6 +15,7 @@ export const projects = [
     {
         id: 0,
         title: "Hack Canada: Autonimake",
+        featured: true, // home page Project Summary: most impressive for firmware / robotics roles
         year: 2026,
         description_simple: "A plug-and-play AI vision platform that cuts robotics integration time from days to minutes: train a camera to recognize faces, gestures or objects in under 30 minutes and drive robotic peripherals with it.",
         description: ["In 20 minutes, we trained a rover to navigate by recognizing our faces. In another 20, we built a sign language translator from scratch. Same camera, same platform, different peripherals. Autonimake is hitting at what machine intelligence is headed towards: a plug-and-play AI vision platform for robotics, but built in under 36 hours for Hack Canada.", 
@@ -39,6 +41,7 @@ export const projects = [
     {
         id: 0,
         title: "KidsAbility: Autobat",
+        featured: true, // home page Project Summary: most impressive for firmware / robotics roles
         year: 2024,
         description_simple: "A microcontroller-powered T-ball batting system designed for children at KidsAbility with motor impairments, enabling accessible and independent play through the push of a button.",
         description: ["A ten-year-old who couldn't grip a bat now launches one with the push of a button. That's Autobat: a fully mobile, automated batting arm I built for KidsAbility to give kids with muscular and coordination challenges a way to play t-ball alongside their peers, without needing the fine motor control that traditional swinging requires.", 

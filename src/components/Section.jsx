@@ -1,4 +1,4 @@
-import { CircleCheck, Info } from "lucide-react";
+import { CircleAlert, Info } from "lucide-react";
 
 export const Section = ({ id, title, children }) => (
     <section id={id} className="scroll-mt-20 pt-12">
@@ -21,18 +21,26 @@ export const InfoPanel = ({ children }) => (
     </div>
 );
 
-// Confluence-style success panel
-export const SuccessPanel = ({ children }) => (
-    <div className="flex gap-3 rounded-md bg-success px-4 py-3 text-[15px]">
-        <CircleCheck className="mt-1 h-4 w-4 shrink-0 text-success-foreground" />
+// Confluence-style note panel (yellow, with an exclamation mark) for "see more" call-outs
+export const NotePanel = ({ children }) => (
+    <div className="flex gap-3 rounded-md bg-highlight px-4 py-3 text-[15px]">
+        <CircleAlert className="mt-1 h-4 w-4 shrink-0 text-highlight-foreground" />
         <div>{children}</div>
     </div>
 );
 
+// Small green dot beside a role that's still ongoing
+export const CurrentDot = () => (
+    <span className="ml-2 inline-block h-2 w-2 rounded-full bg-[#22c55e] align-middle" title="Current role">
+        <span className="sr-only">(current role)</span>
+    </span>
+);
+
 // Confluence-style status lozenge
-// tone: "highlight" (yellow, e.g. Current), "inverse" (dark-on-light flipped, e.g. Author),
-// "danger" (red), "accent" (purple) or "neutral" (grey)
+// tone: "success" (green, e.g. Current), "inverse" (muted fill, e.g. Author),
+// "highlight" (yellow), "danger" (red), "accent" (purple) or "neutral" (grey)
 const LOZENGE_TONES = {
+    success: "bg-success text-success-foreground",
     highlight: "bg-highlight text-highlight-foreground",
     inverse: "bg-muted text-background",
     danger: "bg-danger text-danger-foreground",

@@ -1,32 +1,7 @@
 import { ChevronDown, FileText } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
-import { projects } from "@/projectsData";
-import { experienceId, work } from "@/experienceData";
+import { tree } from "@/sidebarTree";
 import { SpaceProfile } from "./SpaceProfile.jsx";
-
-const tree = [
-    {
-        name: "Home",
-        href: "/",
-        children: [
-            { name: "About Me", href: "/#about" },
-            { name: "Project Summary", href: "/#projects" },
-            { name: "Experience Summary", href: "/#experience" },
-            { name: "Education", href: "/#education" },
-            { name: "Contact", href: "/#contact" },
-        ],
-    },
-    {
-        name: "Projects",
-        href: "/projects",
-        children: projects.map((p, i) => ({ name: p.title, href: `/projects#project-${i}` })),
-    },
-    {
-        name: "Experience",
-        href: "/experience",
-        children: work.map((exp) => ({ name: exp.name, href: `/experience#${experienceId(exp)}` })),
-    },
-];
 
 export const Sidebar = () => {
     const { pathname } = useLocation();

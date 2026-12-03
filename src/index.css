@@ -147,7 +147,7 @@
   fill-opacity: 0.6; /* filled in the same shade as the icon's lines */
   transform-box: view-box;
   transform-origin: 12px 12px;
-  animation: nav-page-turn 0.3s linear forwards;
+  animation: nav-page-turn 0.4s linear forwards;
 }
 /* Going back up the list turns the page the other way, left to right */
 .nav-book-back { animation-name: nav-page-turn-back; }
@@ -194,7 +194,18 @@
 }
 @keyframes heading-sweep { to { background-position: 0% 0; } } /* band always flows forward, left to right */
 
+/* Top bar book, new page: both halves fold in to the spine and open back out */
+.nav-book-fold {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  animation: nav-book-fold 0.6s ease-in-out;
+}
+@keyframes nav-book-fold {
+  50% { transform: scaleX(0.08); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .nav-book-fold { animation: none; }
   .heading-sweep { animation: none; }
   .nav-book-page { animation: none; }
 }

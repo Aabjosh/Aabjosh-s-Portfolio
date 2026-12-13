@@ -1,8 +1,12 @@
 import { CircleAlert, Info } from "lucide-react";
+import { HeadingAnchor } from "./HeadingAnchor.jsx";
 
 export const Section = ({ id, title, children }) => (
     <section id={id} className="scroll-mt-20 pt-12">
-        <h2 className="mb-5 text-2xl font-semibold tracking-tight">{title}</h2>
+        <h2 className="group/heading mb-5 text-2xl font-semibold tracking-tight">
+            {title}
+            {id && <HeadingAnchor id={id} label={title} />}
+        </h2>
         {children}
     </section>
 );
@@ -31,7 +35,7 @@ export const NotePanel = ({ children }) => (
 
 // Small green dot beside a role that's still ongoing
 export const CurrentDot = () => (
-    <span className="ml-2 inline-block h-2 w-2 rounded-full bg-[#22c55e] align-middle" title="Current role">
+    <span className="ml-2 inline-block h-2 w-2 rounded-full bg-[#22c55e] align-middle live-dot" title="Current role">
         <span className="sr-only">(current role)</span>
     </span>
 );
@@ -39,7 +43,7 @@ export const CurrentDot = () => (
 // Tiny legend explaining the green dot
 export const CurrentKey = ({ className = "" }) => (
     <p className={`flex items-center gap-1.5 text-xs text-muted ${className}`}>
-        <span className="h-2 w-2 rounded-full bg-[#22c55e]" aria-hidden="true" />
+        <span className="live-dot h-2 w-2 rounded-full bg-[#22c55e]" aria-hidden="true" />
         Current role
     </p>
 );

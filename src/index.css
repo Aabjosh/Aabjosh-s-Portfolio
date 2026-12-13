@@ -27,33 +27,33 @@
     --sidebar-w: calc(var(--side-gutter) + 18rem);
 
     --background: #ffffff;
-    --foreground: #172b4d;
-    --muted: #626f86;
-    --border: #e4e6ea;
-    --subtle: #f7f8f9;
+    --foreground: #1b2440;
+    --muted: #61697f;
+    --border: #e5e5ec;
+    --subtle: #f7f7fa;
     --accent: #7c3aed;
     --info: #f3eefe;
-    --success: #dcfff1;
-    --success-foreground: #216e4e;
-    --highlight: #fff4c2;
-    --highlight-foreground: #7a5c00;
+    --success: #dcfce9;
+    --success-foreground: #1f6b47;
+    --highlight: #fff3c4;
+    --highlight-foreground: #7a5a06;
     --danger: #fdecea;
     --danger-foreground: #b42318;
     --sweep-blue: #3b82f6; /* only used in the name's colour sweep */
   }
 
   .dark {
-    --background: #1d2125;
-    --foreground: #dee4ea;
-    --muted: #8c9bab;
-    --border: #2c333a;
-    --subtle: #22272b;
+    --background: #1c1f26;
+    --foreground: #e0e3ec;
+    --muted: #8d93a6;
+    --border: #2d313b;
+    --subtle: #22252d;
     --accent: #b197fc;
     --info: #261f3a;
     --success: #1c3329;
-    --success-foreground: #7ee2b8;
+    --success-foreground: #7fdcb4;
     --highlight: #3d3108;
-    --highlight-foreground: #f5d76e;
+    --highlight-foreground: #f2d572;
     --danger: #3d1d1b;
     --danger-foreground: #f97066;
     --sweep-blue: #7aa7ff;
@@ -171,6 +171,9 @@
    The class is added and removed by useNavFlip. */
 .heading-sweep {
   width: fit-content; /* size the gradient to the text, not the full line */
+  /* The gradient only paints inside the box, so extend it below the line for descenders (the "j" in Projects) */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
   /* A long, soft band: each colour eases into the next over a wide stretch so there are no hard edges */
   background: linear-gradient(
       100deg,
@@ -208,6 +211,27 @@
   .nav-book-fold { animation: none; }
   .heading-sweep { animation: none; }
   .nav-book-page { animation: none; }
+}
+
+/* Green "live" dots (current role, Active): fade gently in and out */
+.live-dot {
+  animation: live-fade 2.4s ease-in-out infinite;
+}
+@keyframes live-fade {
+  50% { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}
+
+/* Phone bands: fade out towards the content so the traces never sit behind body text */
+.circuit-band-top {
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+.circuit-band-bottom {
+  -webkit-mask-image: linear-gradient(to top, #000 55%, transparent);
+  mask-image: linear-gradient(to top, #000 55%, transparent);
 }
 
 /* No motion: show the finished board, still */

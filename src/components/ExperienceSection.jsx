@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
 import { CurrentDot, CurrentKey, ExternalLink, Section, NotePanel, Table, Td } from "./Section.jsx"
+import { OrgLogo } from "./OrgLogo.jsx"
 import { education, experienceId, roleId, rolesOf, work } from "@/experienceData"
 
 // Compact preview for the home page: one row per role, the organization cell spans all of its roles,
@@ -28,11 +29,7 @@ const ExperiencePreview = () => (
                         {r === 0 && (
                             <Td className="w-52" rowSpan={roles.length}>
                                 <div className="flex items-start gap-3">
-                                    <img
-                                        src={exp.picture}
-                                        alt=""
-                                        className="h-8 w-8 shrink-0 rounded-full border bg-white object-contain p-1"
-                                    />
+                                    <OrgLogo exp={exp} />
                                     <div>
                                         <ExternalLink href={exp.external} className="font-semibold leading-snug transition-colors hover:text-accent">
                                             {exp.name}

@@ -17,7 +17,7 @@ export const tree = [
     {
         name: "Projects",
         href: "/projects",
-        children: projects.map((p, i) => ({ name: p.title, href: `/projects#project-${i}` })),
+        children: projects.map((p) => ({ name: p.title, href: `/projects#${p.anchor}` })),
     },
     {
         name: "Experience",

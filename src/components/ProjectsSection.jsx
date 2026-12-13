@@ -7,11 +7,11 @@ export const ProjectsSection = () => {
     return (
         <Section id="projects" title="Project Summary">
             <Table headers={["Image", "Project", "Stack"]}>
-                {/* Only featured projects; `i` stays the index in the full list so links match the Projects page */}
-                {projects.map((project, i) => !project.featured ? null : (
-                    <tr key={project.title} id={`home-project-${i}`} className="group scroll-mt-20">
+                {/* Only featured projects */}
+                {projects.map((project) => !project.featured ? null : (
+                    <tr key={project.title} id={`home-${project.anchor}`} className="group scroll-mt-20">
                         <Td className="w-28 pr-0">
-                            <Link to={`/projects#project-${i}`}>
+                            <Link to={`/projects#${project.anchor}`}>
                                 {project.image ? (
                                     <img
                                         src={project.image}
@@ -27,7 +27,7 @@ export const ProjectsSection = () => {
                         </Td>
                         <Td>
                             <p className="leading-snug">
-                                <IssueTitle project={project} href={`/projects#project-${i}`} />
+                                <IssueTitle project={project} href={`/projects#${project.anchor}`} />
                             </p>
                             <p className="mt-1 text-sm text-muted">{project.description_simple}</p>
                         </Td>

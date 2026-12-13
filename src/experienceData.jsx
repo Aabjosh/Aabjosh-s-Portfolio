@@ -20,29 +20,30 @@ export const education = [
 export const work = [
     {
         name: "NDI (Northern Digital Inc.)",
-        timeframe: "Jan 2026 – Present",
+        timeframe: "Jan 2026 – Dec 2026",
         picture: "/work/ndi-logo (1).png",
         external: "https://www.ndigital.com/",
         tagline: "Building firmware and software for surgical navigation systems used worldwide.",
         roles: [
             {
                 position: "Firmware Developer Intern",
-                timeframe: "Sep 2026 – Present",
+                timeframe: "Sep 2026 – Dec 2026",
                 bullets: [
-                    "Debugged GStreamer camera pipelines and fixed synchronization issues by analyzing Precision Time Protocol (PTP), Linux kernel clocks and the media pipeline architecture",
-                    "Integrated buzzers and LEDs into the driver-level firmware stack through application-level IOCTLs, so they show customers the state of surgical navigation systems",
-                    "Developed boot time and power cycle tests in pytest for a regression suite validating firmware changes across optical and electromagnetic navigation systems",
-                    "Configured a network switch and updated application-level firmware and the native software suite to support upcoming products in testing and validation",
-                    "Documented the firmware development tools used to build upcoming systems, and reported on device startup behaviour and feature availability across configurations",
+                    "Resolved 4K camera sync issues between teed KLV and RTSP streams in embedded Linux GStreamer pipelines, aligning tracking and video frame timestamp queues using Precision Time Protocol (PTP) and kernel clocks",
+                    "Integrated 4 hardware peripherals, including a positioning laser, buzzers and LEDs, into the driver-level firmware stack controlled through IOCTLs, using AMD technical reference manuals to troubleshoot the implementation",
+                    "Validated changes to the firmware regression test rig and updated automated builds to support new devices",
+                    "Built boot time behaviour tests independently in pytest and analyzed 50 days of data with box plots, scatter plots and outlier analysis, presenting a technical report to the team",
+                    "Coordinated architecture changes and functionality through group discussions, code reviews and company documentation",
+                    "Developed across 3 integrated firmware packages on 3 major products",
                 ],
             },
             {
                 position: "Software Developer Intern",
                 timeframe: "Jan 2026 – Apr 2026",
                 bullets: [
-                    "Built and maintained Java Swing GUI tools for calibrating optical surgical navigation systems used in orthopedics, neurosurgery and biomechanics by OEMs, hospitals and research institutions worldwide",
-                    "Used OpenCV to build R&D tools analyzing colour camera performance in target detection, tuning ring-detection and image processing parameters across lighting conditions",
-                    "Added 3D rendering features to customer applications, fixed bugs in the team's software, and documented findings for other developers",
+                    "Maintained and added 3D rendering to Java Swing GUIs for surgical navigation devices used in neurosurgery, orthopedics and biomechanics by OEM customers, hospitals and researchers worldwide",
+                    "Developed an interactive R&D tool using OpenCV to tune ring detection on a colour camera calibration bar across varied lighting, improving AR landmark detection accuracy, and authored a technical report with recommendations",
+                    "Identified root causes of reported bugs and new feature issues by developing unit tests and tracing faulty command outputs, improving application stability for end users",
                 ],
             },
         ],
@@ -55,15 +56,16 @@ export const work = [
         external: "https://www.kidsability.ca",
         tagline: "Creating assistive devices that help disabled youth play, communicate and participate independently.",
         bullets: [
-            "Building wired and wireless EMG switches and automation projects with custom PCBs, gearboxes, 3D-printed parts and C-based embedded programming for neurodivergent and disabled youth",
+            "Tackling accessibility issues children face, as identified by staff, by creating electromechanical devices from scratch",
+            "Building wired and wireless EMG switches and automation projects with dot solder boards, custom PCBs, in-house gearboxes, 3D-printed parts and C-based embedded programming, enabling 50+ disabled youth to participate in activities despite underlying conditions",
             <>
-                Developing <ExternalLink href="https://github.com/Aabjosh/Myomap">Myomap</ExternalLink>, an EMG switch that triggers devices when a
-                muscle contracts: a multi-stage amplified, band-pass filtered surface EMG front end with envelope detection
-                (rectification and an exponential moving average with hysteresis thresholds) to avoid false triggers
+                Developing <ExternalLink href="https://github.com/Aabjosh/Myomap">Myomap</ExternalLink>, a surface EMG switch that triggers devices when a
+                muscle contracts: a custom EMG circuit board with an INA333 amplifier and band-pass filtering, and Zephyr RTOS firmware in C
+                for an nRF54L15 with custom callbacks, an RMS envelope and hysteresis thresholds to avoid false triggers
             </>,
             "Built a 10x cost-reduced automated batting arm for adaptive t-ball, in service for multiple years",
             "Designed 3D-printed tools in SOLIDWORKS for braille literacy, nonverbal communication and sensory engagement",
-            "50–100+ youth impacted so far; this work inspired the launch of Project Astraeus",
+            "This work inspired the launch of Project Astraeus",
         ],
     },
     {
@@ -133,7 +135,7 @@ export const work = [
         name: "Edge Engineering Inc.",
         timeframe: "2022 – 2025",
         position: "CAD Developer",
-        picture: "/work/setting-icon-purple-gear-icon-for-settings-or-tools-6XzXXtLQ_t-removebg-preview.png",
+        initials: "EE", // no licensed logo, so show initials in a circle
         external: "https://edge-eng.com",
         tagline: "Designed injection-molded and sheet metal products in Autodesk Inventor.",
         bullets: [

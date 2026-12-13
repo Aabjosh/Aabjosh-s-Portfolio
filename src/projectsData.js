@@ -1,6 +1,17 @@
 export const projects = [
     {
-        id: 0,
+        slug: "myomap",
+        title: "KidsAbility: Myomap",
+        year: 2026,
+        description_simple: "A surface EMG switch for KidsAbility that triggers devices when a muscle contracts, built on a custom INA333 amplifier board and Zephyr RTOS firmware running on a Nordic nRF54L15.",
+        description: ["Flex a muscle, and a device turns on. Myomap is a surface EMG switch I'm building for KidsAbility: it reads the electrical signal from a contracting muscle and uses it to trigger a device, giving kids with limited motor control a way to activate switch-adapted toys and tools with even a small contraction.",
+                        "I designed a custom EMG circuit board around an INA333 instrumentation amplifier, with multi-stage amplification and band-pass filtering to pull a clean muscle biosignal out of the noise picked up at the skin.",
+                        "On the firmware side, I'm writing Zephyr RTOS firmware in C for a Nordic nRF54L15, with custom callbacks handling the signal as it comes in. The raw signal is turned into an RMS envelope, and hysteresis thresholds decide when a contraction actually counts, so the switch doesn't false-trigger on noise or small twitches."],
+        tags: ["Zephyr RTOS", "C", "nRF54L15", "Custom PCB", "Analog Filtering"],
+        projectLink: "https://github.com/Aabjosh/Myomap",
+    },
+    {
+        slug: "bob",
         title: "Hack the North: Bob",
         featured: true, // home page Project Summary: most impressive for firmware / robotics roles
         year: 2026,
@@ -9,11 +20,16 @@ export const projects = [
                         "My focus was on the vision and navigation side of the system: I built the object detection pipeline using YOLO and OpenCV, matching the object named in a voice command to a detection class and picking out the target and obstacles in every frame. I also handled the robot's spatial awareness, calibrating the camera's intrinsics and using known real-world object sizes (and MediaPipe pose for people) so Bob could accurately tell distance from a single camera, prioritizing whichever obstacle was closest.",
                         "This meant turning detections into real movement, not just bounding boxes on a screen. I wrote the search routine that sweeps Bob's head left and right until it locks onto the target, and the navigator that centres the target, rotates the body so the casters face it, and drives forward until it stops 0.3 m away. If an obstacle came within a metre of its path, Bob steered around it and relocated the target from its last known position, with every decision sent to the ESP32 over serial."],
         image: "/projects/bob_distances.jpg",
+        results: [
+            { value: "0.3 m", label: "stopping distance from its target" },
+            { value: "1 m", label: "obstacle range for rerouting" },
+            { value: "1 camera", label: "for object distance estimation" },
+        ],
         tags: ["YOLO", "OpenCV", "Raspberry Pi", "ESP32", "Python"],
         projectLink: "https://devpost.com/software/bob-x6sy1t",
     },
     {
-        id: 0,
+        slug: "autonimake",
         title: "Hack Canada: Autonimake",
         featured: true, // home page Project Summary: most impressive for firmware / robotics roles
         year: 2026,
@@ -23,11 +39,15 @@ export const projects = [
                         "Predictions are sent from our Raspberry Pi hub over USB-C cables to ESP32-based peripherals, controlling whatever you have connected. For example, a drivebase, a display, a robotic arm. We built this for anyone who has a problem that needs a robot but not the resources to build one from scratch. The same camera that steered our rover with faces was translating sign language less than an hour later."],
         image: "/projects/IMG_0420.jpg",
         imagePosition: "bottom", // keep the robot in frame when cropped
+        results: [
+            { value: "< 30 min", label: "to train a new recognizer" },
+            { value: "< 36 h", label: "built at Hack Canada" },
+        ],
         tags: ["PyTorch", "OpenCV", "Raspberry Pi", "UART", "ESP32"],
         projectLink: "https://github.com/Aabjosh/Autonimake/blob/main/README.md",
     },
     {
-        id: 0,
+        slug: "toyota-taqa",
         title: "S26 Toyota Innovation Challenge Submission (TAQA)",
         year: 2026,
         description_simple: "Award-winning manufacturing assistant combining a camera-equipped hard hat, Raspberry Pi, and robotic arm, using computer vision and voice-triggered image capture to automate bin tracking, defect detection, and safety monitoring on a factory floor.",
@@ -35,24 +55,32 @@ export const projects = [
                         "My focus was on the hardware and vision side of the system: I built the QR code scanner used to identify and track bins and components moving through the workflow, and developed the Raspberry Pi interface that tied the physical hardware into the rest of the platform. I also handled the camera integration, capturing images reliably so the vision system could feed real data to the rest of the pipeline, supporting both bin localization and defect detection running elsewhere in the project. I also connected the voice activation system, built by a teammate, to the camera so spoken commands could directly trigger image capture.", 
                         "This meant dealing with actual hardware constraints, not just software, from camera positioning and lighting to making sure the Pi could handle the processing load without becoming a bottleneck for the voice assistant and robotic arm control modules running in parallel. My pieces plugged directly into a larger system where scanned and localized objects triggered downstream inspection and robotic task execution, contributing to a platform recognized for improving both safety and automation on the manufacturing floor."],
         image: "/projects/TIC_S26.jpg",
+        results: [
+            { value: "Safety Award", label: "S26 Toyota Innovation Challenge" },
+        ],
         tags: ["OpenCV", "Raspberry Pi", "Robotics", "Smart Device"],
         projectLink: "https://github.com/zabsy/toyota-innovation-challenge/blob/main/README.md",
     },
     {
-        id: 0,
+        slug: "autobat",
         title: "KidsAbility: Autobat",
         featured: true, // home page Project Summary: most impressive for firmware / robotics roles
         year: 2024,
         description_simple: "A microcontroller-powered T-ball batting system designed for children at KidsAbility with motor impairments, enabling accessible and independent play through the push of a button.",
         description: ["A ten-year-old who couldn't grip a bat now launches one with the push of a button. That's Autobat: a fully mobile, automated batting arm I built for KidsAbility to give kids with muscular and coordination challenges a way to play t-ball alongside their peers, without needing the fine motor control that traditional swinging requires.", 
                         "At its core is a custom power distribution board I designed and machined myself, feeding a right-angle drive I also built by hand, paired with off-the-shelf planetary gearboxes to handle torque transmission cleanly and reliably. The whole system runs through an Arduino-based control system, with LED indicators built in to warn nearby kids and staff before the arm activates, keeping the device safe to use around a group of children.", 
-                        "I prototyped every mechanical component in Autodesk Inventor before machining and assembling the final unit with real power tools, not just simulations. The end result came in at roughly $500 total, about 10 times cheaper than comparable industrial adaptive batting systems, which made it realistic for KidsAbility to actually deploy rather than shelve as too expensive. Autobat has since been used at a supportive children's league event, letting kids participate in a normal part of childhood that's usually closed off to them, and it's one of the projects that directly fed into the 50-100+ youth I've impacted so far."],
+                        "I prototyped every mechanical component in Autodesk Inventor before machining and assembling the final unit with real power tools, not just simulations. The end result came in at roughly $500 total, about 10 times cheaper than comparable industrial adaptive batting systems, which made it realistic for KidsAbility to actually deploy rather than shelve as too expensive. Autobat has since been used at a supportive children's league event, letting kids participate in a normal part of childhood that's usually closed off to them, and it's one of the projects that directly fed into the 50+ youth I've impacted so far."],
         image: "/projects/Screenshot 2025-07-18 201247.png",
+        results: [
+            { value: "~$500", label: "total build cost" },
+            { value: "10x", label: "cheaper than industrial systems" },
+            { value: "Multi-year", label: "in service at KidsAbility" },
+        ],
         tags: ["Arduino", "C / C++", "SOLIDWORKS", "Dot Solder Board"],
         projectLink: "https://github.com/Aabjosh/KidsAbility-Autobat/blob/main/README.md",
     },
     {
-        id: 0,
+        slug: "3d-printed-aids",
         title: "KidsAbility: 3D Printed Aids",
         year: 2024,
         description_simple: "3D-printed communication aids and playdoh-compatible braille stamps for children at KidsAbility, giving kids with speech, anxiety, or visual challenges a tactile way to express themselves and engage independently.",
@@ -64,7 +92,7 @@ export const projects = [
         projectLink: "NO_LINK",
     },
     {
-        id: 0,
+        slug: "strobeshield",
         title: "StrobeShield",
         year: 2024,
         description_simple: "Award-winning hackathon glasses that use photoresistors to detect flickering light and polarize their lenses to help prevent photosensitive epileptic seizures, with real-time event logging.",
@@ -73,10 +101,16 @@ export const projects = [
                         "On the software side, I wrote the core detection algorithm in MicroPython, tuned to pick up fast flash patterns in real time instead of just reacting to normal changes in ambient light, so it only triggers when there's an actual flash risk. I also built an event logging API that sends data over Wi-Fi, so every flash it catches gets logged, giving a real record over time instead of just a one-time reaction.", 
                         "The hardest part was getting the timing right. The algorithm had to catch a flash fast enough to matter before it could cause a seizure, but still not false-trigger on normal stuff like screen flicker or sunlight through trees."],
         image: "/projects/Screenshot 2025-07-18 201301.png",
+        results: [
+            { value: "Best Hardware Hack", label: "EurekaHACKS" },
+        ],
         tags: ["Raspberry Pi", "MicroPython", "SOLIDWORKS"],
         projectLink: "https://devpost.com/software/strobeshield",
     },
 ];
+
+// Each project's anchor on the Projects page, e.g. /projects#proj-bob (home summary rows use home-proj-bob)
+for (const project of projects) project.anchor = `proj-${project.slug}`;
 
 // Two-digit year followed by its count in on-screen order, e.g. 261 = first 2026 project, 242 = second 2024 project
 const yearCounts = {};

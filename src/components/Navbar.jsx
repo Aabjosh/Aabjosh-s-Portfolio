@@ -30,14 +30,15 @@ export const Navbar = () => {
                     Aabjosh-ipedia
                 </Link>
 
-                <nav className="flex items-center gap-5 text-sm">
+                <nav className="flex items-center gap-3 text-sm md:gap-5">
                     {/* Portrait tablets: no sidebar, so show the page links here */}
                     <div className="hidden items-center gap-5 md:flex lg:hidden">
                         {navItems.map((item) => (
                             <Link key={item.name} to={item.href} className={linkClass}>{item.name}</Link>
                         ))}
                     </div>
-                    <a href={links.cv} target="_blank" rel="noopener noreferrer" className={`hidden md:inline ${linkClass}`}>
+                    <a href={links.cv} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                        {/* Always in the top bar, including phones, so it is one tap away */}
                         Resume
                     </a>
                     <ThemeToggle />
@@ -58,7 +59,6 @@ export const Navbar = () => {
                             {item.name}
                         </Link>
                     ))}
-                    <a href={links.cv} target="_blank" rel="noopener noreferrer" className={linkClass}>Resume</a>
                 </nav>
             )}
         </header>

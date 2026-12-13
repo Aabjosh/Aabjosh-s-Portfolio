@@ -99,7 +99,7 @@ export const ProfilePopover = ({ active = false, size }) => {
                                 })}
                             </ul>
                             <p className="flex items-center gap-1.5 text-xs leading-none text-muted">
-                                <span className="h-2 w-2 rounded-full bg-[#22c55e]" aria-hidden="true" />
+                                <span className="live-dot h-2 w-2 rounded-full bg-[#22c55e]" aria-hidden="true" />
                                 Active
                             </p>
                         </div>

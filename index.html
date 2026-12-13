@@ -14,17 +14,17 @@
     <style>
       /* Loading splash: an open book draws open, two pages flip, then the splash fades out */
       #splash { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
-        background: #ffffff; color: #172b4d; --ink: #7c3aed; --bg: #ffffff; --fg: #172b4d;
+        background: #ffffff; color: #1b2440; --ink: #7c3aed; --bg: #ffffff; --fg: #1b2440;
         --green: #22c55e; --blue: #3b82f6;
         animation: splash-out 0.4s ease 2.5s forwards; }
-      .dark #splash { background: #1d2125; color: #dee4ea; --ink: #b197fc; --bg: #1d2125; --fg: #dee4ea; --green: #22c55e; --blue: #7aa7ff; }
+      .dark #splash { background: #1c1f26; color: #e0e3ec; --ink: #b197fc; --bg: #1c1f26; --fg: #e0e3ec; --green: #22c55e; --blue: #7aa7ff; }
       /* The name flows out of the book to the right once the pages have turned, sliding out in colour and settling to the text colour, then holds briefly.
          Its space grows from zero width at the book's right edge, so the book stays centred until the words appear. */
       #splash .name { position: relative; z-index: 0; overflow: hidden; margin: -12px 0; padding: 12px 0;
         width: 0; animation: name-open 0.6s cubic-bezier(.16,1,.3,1) 1s forwards; }
       /* The name's space grows from nothing, so the centred book slides left as the words come out */
       @keyframes name-open { to { width: var(--name-w, 200px); } }
-      #splash p { width: max-content; margin: 0 0 0 14px; font: 500 22px/1 "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      #splash p { width: max-content; margin: 0 0 0 14px; font: 500 22px/1.4 "Poppins", ui-sans-serif, system-ui, -apple-system, sans-serif;
         letter-spacing: -0.01em; white-space: nowrap; opacity: 0; will-change: transform;
         animation: name-in 0.6s cubic-bezier(.16,1,.3,1) 1s forwards, name-sweep 0.8s cubic-bezier(.3,0,.3,1) 1s forwards;
         /* The text is painted by a wide gradient: the text colour, a wide band of the site's own accents, muted (mostly purple fading to blue, then a little green), then the

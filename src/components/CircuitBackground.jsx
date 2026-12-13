@@ -6,17 +6,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // every page load starts from a fresh random board, so the pattern never repeats.
 // The board is generated at the area's real size, so nothing gets cropped at the edges.
 
-const GRID = 40; // traces snap to this grid
-const CHAMFER = 14; // 45° corner cut, like real PCB routing
-const CELLS_PER_TRACE = 170; // density: one trace per this many grid cells (sparser = room to branch)
+const GRID = 40; // default grid (px) that traces snap to
+const CHAMFER = 0.35; // 45° corner cut, like real PCB routing, as a fraction of the grid
+const CELLS_PER_TRACE = 120; // default density: one trace per this many grid cells (sparser = room to branch)
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 
 const key = (c, r) => `${c},${r}`;
 let nextId = 0;
 
 // Grid cells -> SVG path in pixels, with 45° chamfers at the corners
-const toPath = (corners) => {
-    const pts = corners.map(([a, b]) => [a * GRID + GRID / 2, b * GRID + GRID / 2]);
+const toPath = (corners, grid) => {
+    const cut = grid * CHAMFER;
+    const pts = corners.map(([a, b]) => [a * grid + grid / 2, b * grid + grid / 2]);
     let d = `M${pts[0][0]} ${pts[0][1]}`;
     for (let k = 1; k < pts.length - 1; k++) {
         const [ax, ay] = pts[k - 1];
@@ -24,7 +25,7 @@ const toPath = (corners) => {
         const [bx, by] = pts[k + 1];
         const ux = Math.sign(px - ax), uy = Math.sign(py - ay);
         const vx = Math.sign(bx - px), vy = Math.sign(by - py);
-        d += ` L${px - ux * CHAMFER} ${py - uy * CHAMFER} L${px + vx * CHAMFER} ${py + vy * CHAMFER}`;
+        d += ` L${px - ux * cut} ${py - uy * cut} L${px + vx * cut} ${py + vy * cut}`;
     }
     const end = pts[pts.length - 1];
     d += ` L${end[0]} ${end[1]}`;
@@ -33,9 +34,9 @@ const toPath = (corners) => {
 
 // A board of traces routed like a real single-layer PCB: traces never cross or touch, keep a
 // grid cell of clearance from each other and from the edges, and some split into branches.
-const createBoard = (width, height, rand = Math.random) => {
-    const cols = Math.floor(width / GRID);
-    const rows = Math.floor(height / GRID);
+const createBoard = (width, height, cellsPerTrace = CELLS_PER_TRACE, grid = GRID, rand = Math.random) => {
+    const cols = Math.floor(width / grid);
+    const rows = Math.floor(height / grid);
     const occupied = new Set(); // cells used by traces currently on the board
 
     // Stay one cell inside the edges so every trace starts and ends on a visible pad
@@ -153,7 +154,7 @@ const createBoard = (width, height, rand = Math.random) => {
                 });
                 branchCells.add(key(jc, jr));
                 parents.push({ path: branch.path, cells: branchCells, from: fraction });
-                const { d, end } = toPath(branch.corners);
+                const { d, end } = toPath(branch.corners, grid);
                 // Branch length in the same units as the main trace's remaining growth, so it starts
                 // growing exactly when the tip before it passes the junction (see circuit-draw)
                 branches.push({ d, end, length: 100 * (1 - fraction) });
@@ -161,10 +162,10 @@ const createBoard = (width, height, rand = Math.random) => {
 
             return {
                 id: nextId++,
-                ...toPath(main.corners),
+                ...toPath(main.corners, grid),
                 branches,
                 cells,
-                duration: 14 + rand() * 8, // seconds per grow / linger / fade cycle
+                duration: 10 + rand() * 5, // seconds per grow / linger / fade cycle
             };
         }
         return null;
@@ -175,7 +176,7 @@ const createBoard = (width, height, rand = Math.random) => {
 
     // Initial board
     const traces = [];
-    const target = cols >= 4 && rows >= 4 ? Math.round((cols * rows) / CELLS_PER_TRACE) : 0;
+    const target = cols >= 4 && rows >= 4 ? Math.max(1, Math.round((cols * rows) / cellsPerTrace)) : 0;
     for (let i = 0; i < target * 3 && traces.length < target; i++) {
         const t = place();
         if (t) {
@@ -189,7 +190,13 @@ const createBoard = (width, height, rand = Math.random) => {
     return { traces, target: traces.length, place, remove, restore };
 };
 
-export const CircuitBackground = () => {
+// By default: fixed behind the whole page, masked so it only shows in the margins (desktop and tablets).
+// `className` replaces that placement, e.g. for the small bands behind the title and footer on phones,
+// `density` (grid cells per trace) lets a small band still get a few traces, and a finer `grid` gives a
+// short band enough rows for traces to bend instead of running in straight lines.
+const MARGINS = "circuit-mask fixed inset-y-0 right-0 left-0 lg:left-(--sidebar-w)";
+
+export const CircuitBackground = ({ className = MARGINS, density = CELLS_PER_TRACE, grid = GRID }) => {
     const ref = useRef(null);
     const boardRef = useRef(null);
     const [size, setSize] = useState({ width: 0, height: 0 });
@@ -200,22 +207,22 @@ export const CircuitBackground = () => {
         const el = ref.current;
         if (!el) return;
         const measure = () => {
-            const width = Math.floor(el.clientWidth / GRID) * GRID;
-            const height = Math.floor(el.clientHeight / GRID) * GRID;
+            const width = Math.floor(el.clientWidth / grid) * grid;
+            const height = Math.floor(el.clientHeight / grid) * grid;
             setSize((prev) => (prev.width === width && prev.height === height ? prev : { width, height }));
         };
         measure();
         const observer = new ResizeObserver(measure);
         observer.observe(el);
         return () => observer.disconnect();
-    }, []);
+    }, [grid]);
 
     // Fresh random board whenever the size changes (and on every page load)
     useEffect(() => {
         if (!size.width) return;
-        boardRef.current = createBoard(size.width, size.height);
+        boardRef.current = createBoard(size.width, size.height, density, grid);
         setTraces(boardRef.current.traces);
-    }, [size.width, size.height]);
+    }, [size.width, size.height, density, grid]);
 
     // When a trace finishes fading out, re-route it somewhere new with a new shape.
     // If there's genuinely no room, it keeps its old route for one more cycle.
@@ -247,7 +254,7 @@ export const CircuitBackground = () => {
         <div
             ref={ref}
             aria-hidden="true"
-            className="circuit-mask pointer-events-none fixed inset-y-0 right-0 left-0 -z-10 lg:left-(--sidebar-w)"
+            className={`pointer-events-none -z-10 ${className}`}
         >
             {size.width > 0 && (
                 <svg width={size.width} height={size.height} className="block">

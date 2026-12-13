@@ -11,17 +11,30 @@ export const IssueTitle = ({ project, href, size = "sm" }) => {
         <span className="font-semibold">{project.title}</span>
     );
 
+    // Hovering the title gives the issue icon a faint purple glow
     return (
-        <>
+        <span className="group">
             <CircleDot
                 aria-hidden="true"
-                className={`mr-1.5 inline-block align-[-0.15em] text-accent ${icon}`}
+                className={`mr-1.5 inline-block align-[-0.15em] text-accent transition-[filter] duration-200 group-hover:drop-shadow-[0_0_4px_var(--color-accent)] ${icon}`}
             />
             {title}
             <span className="ml-1.5 font-normal text-muted tabular-nums">#{project.key}</span>
-        </>
+        </span>
     );
 };
+
+// Key results shown at the top of a project write-up: a big value with a short label under it
+export const Results = ({ items }) => (
+    <ul className="mb-6 flex flex-wrap gap-x-8 gap-y-3 border-l-2 border-accent pl-4">
+        {items.map((item) => (
+            <li key={item.label}>
+                <p className="text-lg leading-tight font-semibold">{item.value}</p>
+                <p className="text-xs text-muted">{item.label}</p>
+            </li>
+        ))}
+    </ul>
+);
 
 // Jira-style labels
 export const Labels = ({ tags }) => (

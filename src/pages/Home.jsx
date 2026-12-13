@@ -12,7 +12,7 @@ const toc = [
     {
         name: "Project Summary",
         href: "/#projects",
-        children: projects.flatMap((p, i) => (p.featured ? [{ name: p.title, href: `/#home-project-${i}` }] : [])),
+        children: projects.flatMap((p) => (p.featured ? [{ name: p.title, href: `/#home-${p.anchor}` }] : [])),
     },
     {
         name: "Experience Summary",

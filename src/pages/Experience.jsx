@@ -1,5 +1,7 @@
 import { PageLayout } from "../components/PageLayout.jsx";
 import { CurrentDot, CurrentKey, ExternalLink, InfoPanel, Table, Td } from "../components/Section.jsx";
+import { HeadingAnchor } from "../components/HeadingAnchor.jsx";
+import { OrgLogo } from "../components/OrgLogo.jsx";
 import { experienceId, roleId, rolesOf, work } from "@/experienceData";
 
 const Bullets = ({ items }) => (
@@ -12,16 +14,13 @@ const Bullets = ({ items }) => (
 const OrganizationSection = ({ exp }) => (
     <section id={experienceId(exp)} className="scroll-mt-20 pt-12">
         <div className="mb-5 flex items-center gap-3">
-            <img
-                src={exp.picture}
-                alt=""
-                className="h-12 w-12 shrink-0 rounded-full border bg-white object-contain p-1"
-            />
+            <OrgLogo exp={exp} size="lg" />
             <div>
-                <h2 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl font-semibold tracking-tight">
+                <h2 className="group/heading flex flex-wrap items-center gap-x-2 gap-y-1 text-2xl font-semibold tracking-tight">
                     <ExternalLink href={exp.external} className="transition-colors hover:text-accent">
                         {exp.name}
                     </ExternalLink>
+                    <HeadingAnchor id={experienceId(exp)} label={exp.name} />
                 </h2>
                 {exp.tagline && <p className="mt-0.5 text-sm text-muted">{exp.tagline}</p>}
             </div>

@@ -83,8 +83,11 @@ export const PageLayout = ({ breadcrumbs = [], title, intro, toc, children }) =>
     const crumbs = [{ name: SPACE_NAME, href: "/" }, ...breadcrumbs];
 
     return (
-        <div className="min-h-screen overflow-x-clip">
+        <div className="relative min-h-screen overflow-x-clip">
             <CircuitBackground />
+            {/* Phones and tablets: the content fills the width, leaving no margins for the board, so it gets a band behind the title and one behind the footer */}
+            <CircuitBackground className="circuit-band-top absolute inset-x-0 top-14 h-72 lg:hidden" density={40} grid={24} />
+            <CircuitBackground className="circuit-band-bottom absolute inset-x-0 bottom-0 h-56 lg:hidden" density={40} grid={24} />
             <Navbar />
             <div className="flex lg:pr-(--side-gutter)">
                 <Sidebar />

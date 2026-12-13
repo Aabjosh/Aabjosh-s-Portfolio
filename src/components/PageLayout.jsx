@@ -104,7 +104,7 @@ export const PageLayout = ({ breadcrumbs = [], title, intro, toc, children }) =>
                                     </span>
                                 ))}
                             </nav>
-                            <h1 className="mt-2 text-5xl font-semibold tracking-tight">{title}</h1>
+                            <h1 className="mt-2 text-5xl leading-[1.15] font-semibold tracking-tight">{title}</h1>
 
                             {/* Page details, in the same table style as the rest of the site */}
                             <div className="mt-4 text-sm">

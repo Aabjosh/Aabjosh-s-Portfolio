@@ -171,9 +171,8 @@
    The class is added and removed by useNavFlip. */
 .heading-sweep {
   width: fit-content; /* size the gradient to the text, not the full line */
-  /* The gradient only paints inside the box, so extend it below the line for descenders (the "j" in Projects) */
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
+  /* Nothing here may change the heading's size or spacing, or the page jumps when the class is removed.
+     (The gradient only paints inside the box, so headings need room for descenders: see the page title's line height.) */
   /* A long, soft band: each colour eases into the next over a wide stretch so there are no hard edges */
   background: linear-gradient(
       100deg,

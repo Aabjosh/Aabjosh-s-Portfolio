@@ -11,9 +11,9 @@ export const funFacts = [
     "I'm building Myomap, a switch that triggers devices when you flex a muscle, with a custom INA333 EMG board and Zephyr RTOS firmware on an nRF54L15.",
 
     // NDI
-    "At NDI, I resolved 4K camera sync issues between video streams by aligning timestamp queues with Precision Time Protocol and kernel clocks.",
-    "At NDI, I integrated 4 hardware peripherals, including a positioning laser, buzzers and LEDs, into the driver-level firmware stack through IOCTLs.",
-    "I built boot time tests in pytest at NDI and analyzed 50 days of data with box plots, scatter plots and outlier analysis.",
+    "At NDI, I chased down 4K camera sync issues by lining up tracking data and video frames with a Precision Time Protocol hardware clock.",
+    "At NDI, I brought up a laser, a buzzer and LEDs on a new optical tracker, then refactored the drivers so new and old devices share one.",
+    "I wrote boot time tests in pytest at NDI and dug through 50 days of results to find the outliers.",
     "I built OpenCV tools at NDI that tune for colour video contrast ring detection, so navigation cameras stay calibrated in-field.",
     "NDI's surgical navigation systems are used in orthopedics, neurosurgery and biomechanics worldwide, and I've worked on both their software and firmware.",
 

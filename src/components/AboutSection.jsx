@@ -16,7 +16,7 @@ export const AboutSection = () => {
                     </p>
                     <p>
                         Currently, you'll find me working in the MedTech industry building systems
-                        for surgical navigation, or working on humanoid robotics during my downtime.
+                        for surgical navigation, or building assistive tech for KidsAbility in my downtime.
                     </p>
                 </div>
             </div>
@@ -33,9 +33,8 @@ export const AboutSection = () => {
                     <tr>
                         <Th className="w-36">Developing</Th>
                         <Td>
-                            Linux firmware for surgical navigation systems at <ExternalLink href="https://www.ndigital.com/">NDI</ExternalLink>,
-                            RTOS firmware, SLAM and reinforcement learning for a humanoid at <ExternalLink href="https://watonomous.github.io/humanoid-docs/index.html">WATonomous</ExternalLink>,
-                            and EMG wearables for <ExternalLink href="https://www.kidsability.ca/">KidsAbility</ExternalLink>.
+                            Embedded Linux firmware for surgical navigation systems at <ExternalLink href="https://www.ndigital.com/">NDI</ExternalLink>,
+                            and Myomap, an EMG switch with Zephyr RTOS firmware, for <ExternalLink href="https://www.kidsability.ca/">KidsAbility</ExternalLink>.
                         </Td>
                     </tr>
                 </Table>

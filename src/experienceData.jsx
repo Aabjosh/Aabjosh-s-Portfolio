@@ -29,21 +29,22 @@ export const work = [
                 position: "Firmware Developer Intern",
                 timeframe: "Sep 2026 – Dec 2026",
                 bullets: [
-                    "Resolved 4K camera sync issues between teed KLV and RTSP streams in embedded Linux GStreamer pipelines, aligning tracking and video frame timestamp queues using Precision Time Protocol (PTP) and kernel clocks",
-                    "Integrated 4 hardware peripherals, including a positioning laser, buzzers and LEDs, into the driver-level firmware stack controlled through IOCTLs, using AMD technical reference manuals to troubleshoot the implementation",
-                    "Validated changes to the firmware regression test rig and updated automated builds to support new devices",
-                    "Built boot time behaviour tests independently in pytest and analyzed 50 days of data with box plots, scatter plots and outlier analysis, presenting a technical report to the team",
-                    "Coordinated architecture changes and functionality through group discussions, code reviews and company documentation",
-                    "Developed across 3 integrated firmware packages on 3 major products",
+                    "Debugged 4K camera synchronization in embedded Linux GStreamer pipelines, lining up tracking data and video frames across teed KLV and RTSP streams with a Precision Time Protocol (PTP) hardware clock so they stay in step for AR applications",
+                    "Brought up a positioning laser, a buzzer and two LEDs on a new optical tracker through GPIOs and a TTC clock, so customers can position the device and see what state it's in",
+                    "Refactored the peripheral drivers so new and existing devices share one common driver controlled through IOCTLs, working from AMD technical reference manuals to troubleshoot",
+                    "Validated changes to the firmware regression test rig and updated the automated builds to support upcoming products",
+                    "Developed boot time tests in pytest on my own, then analyzed 50 days of results with box plots, scatter plots and outlier analysis and presented the findings to the team",
+                    "Discussed changes to the video streaming architecture with senior developers, and documented the streaming pipeline and the clocks it relies on for the rest of the team",
+                    "Worked across 3 integrated firmware packages used in 3 major products",
                 ],
             },
             {
                 position: "Software Developer Intern",
                 timeframe: "Jan 2026 – Apr 2026",
                 bullets: [
-                    "Maintained and added 3D rendering to Java Swing GUIs for surgical navigation devices used in neurosurgery, orthopedics and biomechanics by OEM customers, hospitals and researchers worldwide",
-                    "Developed an interactive R&D tool using OpenCV to tune ring detection on a colour camera calibration bar across varied lighting, improving AR landmark detection accuracy, and authored a technical report with recommendations",
-                    "Identified root causes of reported bugs and new feature issues by developing unit tests and tracing faulty command outputs, improving application stability for end users",
+                    "Added a 3D rendering feature showing tool sensor and marker positions to Java Swing GUI tools for optical surgical navigation systems, used in orthopedics, neurosurgery and biomechanics by OEMs, hospitals and research institutions worldwide",
+                    "Used OpenCV to build an interactive R&D tool for tuning contrast ring detection on a colour camera calibration bar across lighting conditions, improving landmark detection accuracy, and wrote up my recommendations for the team",
+                    "Tracked down the root causes of reported bugs and feature issues by writing unit tests and tracing faulty command outputs, making the applications more stable for end users",
                 ],
             },
         ],
@@ -56,14 +57,14 @@ export const work = [
         external: "https://www.kidsability.ca",
         tagline: "Creating assistive devices that help disabled youth play, communicate and participate independently.",
         bullets: [
-            "Tackling accessibility issues children face, as identified by staff, by creating electromechanical devices from scratch",
-            "Building wired and wireless EMG switches and automation projects with dot solder boards, custom PCBs, in-house gearboxes, 3D-printed parts and C-based embedded programming, enabling 50+ disabled youth to participate in activities despite underlying conditions",
+            "Taking on accessibility challenges that KidsAbility staff see kids facing, and building electromechanical devices from scratch to solve them",
+            "Building automation projects with dot solder boards, custom PCBs, in-house gearboxes, 3D-printed parts and C-based embedded programming, helping 50+ disabled youth take part in everyday activities",
             <>
-                Developing <ExternalLink href="https://github.com/Aabjosh/Myomap">Myomap</ExternalLink>, a surface EMG switch that triggers devices when a
-                muscle contracts: a custom EMG circuit board with an INA333 amplifier and band-pass filtering, and Zephyr RTOS firmware in C
-                for an nRF54L15 with custom callbacks, an RMS envelope and hysteresis thresholds to avoid false triggers
+                Developing <ExternalLink href="https://github.com/Aabjosh/Myomap">Myomap</ExternalLink>, a wireless surface EMG switch that triggers devices when a
+                muscle contracts: a custom EMG board amplifies and band-pass filters the muscle signal through an INA333, and Zephyr RTOS
+                firmware in C on an nRF54L15 turns it into an RMS envelope, with hysteresis thresholds so it doesn't false-trigger
             </>,
-            "Built a 10x cost-reduced automated batting arm for adaptive t-ball, in service for multiple years",
+            "Built an automated batting arm for adaptive t-ball at about a tenth of the cost of industrial systems, in use for multiple years",
             "Designed 3D-printed tools in SOLIDWORKS for braille literacy, nonverbal communication and sensory engagement",
             "This work inspired the launch of Project Astraeus",
         ],
@@ -127,7 +128,7 @@ export const work = [
         bullets: [
             "Empowered youth to tackle local challenges across Canada through engineering, reaching 2,000+ people",
             "Led an engineering team running workshops on computer vision and system integration applied to real problems",
-            "Was accelerated by GreenHouse, the University of Waterloo's social innovation incubator",
+            "Accelerated by GreenHouse, the University of Waterloo's social innovation incubator",
             "Raised $8,655 in seed funding after pitching at the Smart Waterloo Region Youth Impact Project competition",
         ],
     },

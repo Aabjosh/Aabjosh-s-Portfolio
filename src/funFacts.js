@@ -14,7 +14,7 @@ export const funFacts = [
     "At NDI, I resolved 4K camera sync issues between video streams by aligning timestamp queues with Precision Time Protocol and kernel clocks.",
     "At NDI, I integrated 4 hardware peripherals, including a positioning laser, buzzers and LEDs, into the driver-level firmware stack through IOCTLs.",
     "I built boot time tests in pytest at NDI and analyzed 50 days of data with box plots, scatter plots and outlier analysis.",
-    "I built OpenCV tools at NDI that tune ring detection, so navigation cameras stay accurate across different lighting conditions.",
+    "I built OpenCV tools at NDI that tune for colour video contrast ring detection, so navigation cameras stay calibrated in-field.",
     "NDI's surgical navigation systems are used in orthopedics, neurosurgery and biomechanics worldwide, and I've worked on both their software and firmware.",
 
     // Other projects and experience
